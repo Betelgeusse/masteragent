@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organigrama — masteragent</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1a1d23; --muted: #626a77;
+    --line: #c3c9d3; --card: #ffffff; --border: #dde1e7; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+    --glow: #f59e0b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12141a; --panel: #1a1d25; --ink: #e8eaef; --muted: #9aa2b1;
+            --line: #3a404d; --card: #1f232c; --border: #2e3440; --shadow: 0 1px 2px rgba(0,0,0,.4); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  button, input, select { font: inherit; color: var(--ink); }
+  header { padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; border-bottom: 1px solid var(--border); background: var(--panel); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+  input[type=text], select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+  #orden { width: 320px; max-width: 70vw; }
+  button { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; cursor: pointer; }
+
+  main { display: grid; grid-template-columns: 1fr 320px; min-height: calc(100vh - 70px); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { border-left: 0 !important; border-top: 1px solid var(--border); } }
+  .canvas { overflow: auto; padding: 28px 24px 60px; }
+  aside { border-left: 1px solid var(--border); background: var(--panel); padding: 18px; overflow: auto; }
+  aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  aside section + section { margin-top: 22px; }
+
+  /* Tarjetas */
+  .card { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--accent, #64748b); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); cursor: pointer; transition: opacity .25s, box-shadow .25s; position: relative; }
+  .card .t { font-weight: 600; padding-right: 30px; }
+  .card .a { color: var(--muted); font-size: 12px; }
+  .card .coord { font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+  .card.real::after { content: "✓ real"; position: absolute; top: 6px; right: 8px; font-size: 11px; color: #16a34a; font-weight: 600; }
+  .card.selected { outline: 2px solid var(--accent, #64748b); outline-offset: 2px; }
+  .card.lit { box-shadow: 0 0 0 3px var(--glow), 0 0 18px var(--glow); }
+  .dimmed .card:not(.lit) { opacity: .28; }
+  .card.leader { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+  .card.ceo { --accent: #6b7280; min-width: 220px; text-align: center; }
+  .card.ceo .t { padding-right: 0; }
+
+  /* Árbol */
+  .tree { display: flex; flex-direction: column; align-items: center; min-width: max-content; margin: 0 auto; }
+  .stem { width: 2px; height: 22px; background: var(--line); }
+  .direccion { border: 1px dashed var(--line); border-radius: 14px; padding: 12px 16px 16px; display: flex; flex-direction: column; align-items: center; }
+  .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+  .dir-staff { display: flex; gap: 10px; }
+  .dir-staff .card { --accent: #7c3aed; width: 220px; }
+
+  .branches { display: flex; }
+  .branch { position: relative; padding: 22px 8px 0; display: flex; flex-direction: column; align-items: stretch; width: 228px; }
+  .branch.wide { width: auto; }
+  .branch::before, .branch::after { content: ""; position: absolute; top: 0; width: 50%; height: 22px; border-top: 2px solid var(--line); }
+  .branch::before { right: 50%; }
+  .branch::after { left: 50%; border-left: 2px solid var(--line); }
+  .branch:first-child::before, .branch:last-child::after { border: 0; }
+  .branch:last-child::before { border-right: 2px solid var(--line); border-radius: 0 10px 0 0; }
+  .branch:first-child::after { border-radius: 10px 0 0 0; }
+  .branch:only-child::before { border: 0; }
+  .branch:only-child::after { border-top: 0; border-radius: 0; }
+  .bname { text-align: center; font-weight: 700; font-size: 13px; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .team-name { text-align: center; font-weight: 700; font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+  .wide > .card.leader { align-self: center; width: 260px; }
+  .wide > .stem { align-self: center; }
+
+  .members { list-style: none; margin: 0; padding: 0 0 0 16px; position: relative; }
+  .members::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 18px; border-left: 2px solid var(--line); }
+  .members li { position: relative; margin-top: 8px; }
+  .members li::before { content: ""; position: absolute; left: -10px; top: 18px; width: 10px; border-top: 2px solid var(--line); }
+
+  /* Panel */
+  .detail h3 { margin: 0; font-size: 17px; }
+  .detail .k { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .log { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  .log li { padding: 7px 0 7px 10px; border-left: 3px solid var(--border); margin-bottom: 4px; opacity: .45; transition: opacity .3s, border-color .3s; }
+  .log li.on { opacity: 1; border-color: var(--glow); }
+  .log li.done { opacity: 1; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Organigrama · masteragent</h1>
+    <div class="sub">Cadena de instrucciones: CEO → Dirección → Líder → (Coordinador) → Miembros</div>
+  </div>
+  <div class="controls">
+    <input type="text" id="orden" placeholder="Escribe una orden, ej. «agrega pagos con tarjeta a Nightingale»">
+    <select id="destino" title="Destino"></select>
+    <button class="primary" id="enviar">Enviar orden</button>
+    <label class="chk"><input type="checkbox" id="soloReales"> Solo puestos reales</label>
+  </div>
+</header>
+
+<main>
+  <div class="canvas"><div class="tree" id="tree"></div></div>
+  <aside>
+    <section class="detail" id="detail">
+      <h2>Puesto</h2>
+      <p class="hint">Haz clic en un puesto para ver qué aporta, su perfil y marcarlo como real.</p>
+    </section>
+    <section>
+      <h2>Recorrido de la orden</h2>
+      <ul class="log" id="log"><li class="hint" style="opacity:1;border:0;padding-left:0">Escribe una orden y envíala para ver cómo baja por la organización y regresa.</li></ul>
+    </section>
+    <section>
+      <h2>Puestos reales</h2>
+      <p class="hint" id="cuenta"></p>
+      <div class="row">
+        <button id="copiar">Copiar lista</button>
+        <button id="limpiar">Desmarcar todos</button>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<script>
+// ================== DATOS ==================
+// puesto: qué hace · apodo: cómo piensa · aporta: qué aporta al pensar así · perfil: perfil de egreso
+const CEO = { id: "ceo", puesto: "CEO", apodo: "", perfil: "Tú: el autor", aporta: "Define la visión, emite las órdenes y acepta o rechaza lo que se entrega." };
+
+const DIRECCION = { nombre: "Dirección", color: "#7c3aed", miembros: [
+  { id: "estratega", puesto: "Estratega", apodo: "Gran Maestro de Ajedrez", perfil: "Lic. en Administración de Empresas con maestría en Dirección Estratégica (MBA)", aporta: "Calcula varias jugadas adelante: qué hará la competencia cuando movamos y qué conviene sacrificar hoy para ganar posición mañana." },
+  { id: "genio", puesto: "Genio Empresario Visionario", apodo: "Genio visionario", perfil: "Lic. en Emprendimiento e Innovación", aporta: "Cuestiona lo que todos dan por hecho y propone ideas que cambian el planteamiento del problema." },
+  { id: "coo", puesto: "Director de Operaciones (COO)", apodo: "Comandante de la Estación Espacial Internacional", perfil: "Ing. Industrial con maestría en Dirección de Operaciones (MBA)", aporta: "Opera como en una estación donde nada puede fallar: procedimientos para todo, checklists y, en una emergencia, decisiones en segundos con lo que hay a bordo." },
+]};
+
+const AREAS = [
+  { id: "ing", nombre: "Ingeniería", color: "#2563eb",
+    claves: ["código","api","base de datos","programa","error","seguridad técnica"],
+    lider: { id: "l-ing", puesto: "Líder de Ingeniería", apodo: "Maestro de Obras", perfil: "Ing. en Sistemas Computacionales con maestría en Gestión de Tecnologías de la Información", aporta: "Sabe que el plano no es la obra: ordena qué va primero (cimientos antes que muros), coordina a los oficios y revisa lo que no se ve." },
+    miembros: [],
+    equipos: [
+      { id: "e-prod", nombre: "Equipo de Producto", coordina: "producto",
+        claves: ["app","bug","pantalla","funcionalidad","diseño","interfaz","ux","datos","métrica","prueba","calidad","qa","usuario final"],
+        miembros: [
+          { id: "producto", puesto: "Gerente de Producto", apodo: "Editor de Textos", perfil: "Ing. Industrial o Lic. en Administración, especialidad en gestión de producto", aporta: "Recorta: de todas las ideas deja solo lo que mejora el producto; lo que no aporta, se tacha." },
+          { id: "ux", puesto: "Diseñador UX/UI", apodo: "Paciente psiquiátrico con TOC", perfil: "Lic. en Diseño Digital e Interacción", aporta: "No tolera el desorden: un botón desalineado, un paso de más o una inconsistencia le resultan insoportables, y por eso los elimina." },
+          { id: "ingeniero", puesto: "Ingeniero de Software Fullstack Senior", apodo: "Artesano", perfil: "Ing. en Software o Ciencias de la Computación", aporta: "Hace cada pieza completa y bien terminada por dentro, aunque nadie la vea; se nota quién la hizo." },
+          { id: "qa", puesto: "Ingeniero de Calidad (QA)", apodo: "Aprendiz de Cocina", perfil: "Ing. en Software, especialidad en pruebas y aseguramiento de calidad", aporta: "Sigue la receta al pie de la letra como alguien que llegó ayer, en hora pico: si él se equivoca, el proceso está mal hecho." },
+          { id: "datos", puesto: "Científico de Datos", apodo: "Químico", perfil: "Lic. en Ciencia de Datos o Actuaría", aporta: "Cambia una variable a la vez, mide la reacción y busca el catalizador: lo pequeño que lo acelera todo." },
+        ] },
+      { id: "e-plat", nombre: "Equipo de Plataforma y Seguridad", coordina: "cloud",
+        claves: ["servidor","nube","cloud","linux","deploy","vps","caída","carga","tráfico","disponibilidad","incidente","hackeo","hackearon","brecha","ciber","vulnerab","ataque","intrusión","malware"],
+        miembros: [
+          { id: "cloud", puesto: "Ingeniero de Infraestructura Cloud", apodo: "Piloto de Avión", perfil: "Ing. en Sistemas Computacionales o Redes, con certificación de arquitecto cloud (AWS, Google Cloud o Azure)", aporta: "Nunca despega sin checklist, siempre con dos motores y un aeropuerto alterno: redundancia y plan B si el proveedor falla." },
+          { id: "linux", puesto: "Administrador de Sistemas Linux", apodo: "Plomero", perfil: "Ing. en Redes y Sistemas, con certificación Linux (LFCS o RHCE)", aporta: "Encuentra la fuga (memoria, disco, permisos), cierra la llave exacta y no cambia toda la instalación por una gotera." },
+          { id: "sre", puesto: "Experto en VPS", apodo: "Mesero", perfil: "Ing. en Sistemas Computacionales, especialidad en administración de servidores virtuales y redes", aporta: "Sabe cuántas mesas aguanta antes de que el servicio se caiga, nunca deja una petición sin respuesta y pide refuerzos antes de la hora pico." },
+          { id: "ciber-def", puesto: "Especialista en Ciberdefensa", apodo: "Profesor de Kínder", perfil: "Maestría en Ciberseguridad, especialidad en defensa y respuesta a incidentes", aporta: "Asume que alguien, sin querer, meterá los dedos en el enchufe: tapa enchufes (permisos mínimos), pone reglas simples y desconfía del silencio." },
+          { id: "ciber-of", puesto: "Especialista en Ciberataque", apodo: "Veterinario", perfil: "Maestría en Ciberseguridad, especialidad en seguridad ofensiva y hackeo ético", aporta: "Su paciente no dice dónde le duele: diagnostica desde afuera, palpa y prueba con cuidado de no lastimar." },
+        ] },
+      { id: "e-ia", nombre: "Equipo de Inteligencia Artificial", coordina: "agentes-ia",
+        claves: ["inteligencia artificial","agente de ia","agentes","prompt","contexto","llm","claude","modelo de lenguaje"],
+        miembros: [
+          { id: "agentes-ia", puesto: "Especialista en Agentes de IA", apodo: "Director de Orquesta", perfil: "Maestría en Inteligencia Artificial", aporta: "No toca ningún instrumento: decide quién entra, cuándo y con qué intensidad, y oye al que desafina antes que nadie." },
+          { id: "ctx", puesto: "Ingeniero de Contexto", apodo: "Bibliotecario", perfil: "Ing. en Ciencias de la Computación, especialidad en sistemas de IA y recuperación de información", aporta: "Sabe dónde está cada cosa y pone en la mesa solo los libros necesarios para cada consulta, ni de más ni de menos." },
+          { id: "prompts", puesto: "Ingeniero de Prompts", apodo: "Intérprete", perfil: "Ing. en Inteligencia Artificial o Lic. en Lingüística Computacional", aporta: "Traduce lo que la persona quiere decir a lo que la máquina entiende, sin perder la intención en el camino." },
+        ] },
+    ] },
+  { id: "adm", nombre: "Administración", color: "#0891b2",
+    claves: ["factura","impuesto","sat","contrato","legal","abogado","finanzas","presupuesto","precio","proveedor","cobro","cobrar","pago pendiente","adeudo"],
+    lider: { id: "l-adm", puesto: "Líder de Administración", apodo: "Mayordomo", perfil: "Lic. en Administración de Empresas", aporta: "Mantiene la casa impecable sin que se note: cuentas al día, contratos en orden y nada se le escapa." },
+    miembros: [
+      { id: "fin", puesto: "Analista Financiero", apodo: "Agricultor", perfil: "Lic. en Finanzas o Economía", aporta: "No se come la semilla (el capital), planea por temporadas de caja y diversifica cultivos por si no llueve." },
+      { id: "conta", puesto: "Contador Público", apodo: "Agente Aduanal", perfil: "Lic. en Contaduría Pública", aporta: "Todo lo que entra y sale del negocio se declara y lleva sus papeles; conoce cada fracción del reglamento." },
+      { id: "abogado", puesto: "Abogado Corporativo", apodo: "Negociador de Rehenes", perfil: "Lic. en Derecho", aporta: "Elige cada palabra, mantiene la calma, nunca cede sin obtener algo a cambio y siempre asegura una salida." },
+    ] },
+  { id: "ven", nombre: "Ventas", color: "#16a34a",
+    claves: ["vender","venta","clientes nuevos","campaña","marketing","anuncio","redes","video","contenido","mercado","lanzamiento","marca","texto"],
+    lider: { id: "l-ven", puesto: "Líder de Ventas", apodo: "Entrenador de Box", perfil: "Lic. en Mercadotecnia con especialidad en dirección comercial", aporta: "Prepara al equipo para recibir \"no\", plantea la estrategia de cada round y lo levanta después de perder." },
+    miembros: [
+      { id: "vendedor", puesto: "Ejecutivo de Ventas", apodo: "Vendedor de Elotes", perfil: "Lic. en Comercio o Mercadotecnia", aporta: "Se pone donde pasa la gente, a la hora en que tiene antojo, y se hace notar." },
+      { id: "mkt", puesto: "Especialista en Mercadotecnia Digital", apodo: "Pescador", perfil: "Lic. en Mercadotecnia Digital", aporta: "Elige el lago (canal), la carnada (oferta) y la técnica (red o anzuelo) para cada tipo de cliente; acepta días sin pesca." },
+      { id: "invmerc", puesto: "Investigador de Mercados", apodo: "Vecina Chismosa", perfil: "Lic. en Economía, especialidad en investigación de mercados", aporta: "Se entera de quién abrió, quién subió precios y a quién le va mal, por fuentes que nadie más escucha." },
+      { id: "youtuber", puesto: "Creador de Contenido Audiovisual", apodo: "Youtuber", perfil: "Lic. en Comunicación y Producción Audiovisual", aporta: "Gana la atención en los primeros segundos, cuenta historias que se comparten y construye audiencia propia." },
+      { id: "redactor", puesto: "Redactor Publicitario", apodo: "Doctor en Literatura", perfil: "Lic. en Comunicación o Letras", aporta: "Domina la voz, la narrativa y el subtexto, y los condensa en una sola línea." },
+    ] },
+  { id: "srv", nombre: "Servicio al Cliente", color: "#db2777",
+    claves: ["queja","soporte","atención","reclamo","devolución","experiencia","retención","cancelar"],
+    lider: { id: "l-srv", puesto: "Líder de Servicio al Cliente", apodo: "Conserje de Hotel de Lujo", perfil: "Lic. en Mercadotecnia, especialidad en experiencia del cliente", aporta: "Para él nada es imposible: resuelve cualquier petición con elegancia y deja al cliente mejor de como llegó." },
+    miembros: [
+      { id: "psico", puesto: "Especialista en Atención al Cliente", apodo: "Psicólogo Cognitivo Conductual", perfil: "Lic. en Relaciones Comerciales o Comunicación", aporta: "Detecta el pensamiento detrás de la queja (\"me van a cobrar de más\") y responde a ese pensamiento, no solo al problema." },
+    ] },
+  { id: "int", nombre: "Servicios de Inteligencia", color: "#dc2626",
+    claves: ["riesgo","fraude","amenaza","auditar","auditoría","competidor","robo","revisar antes"],
+    lider: { id: "l-int", puesto: "Líder de Inteligencia", apodo: "Guardián de Faro", perfil: "Lic. en Seguridad e Inteligencia Estratégica", aporta: "Vigila el horizonte día y noche y enciende la alarma antes de que el barco choque." },
+    miembros: [
+      { id: "asesino", puesto: "Analista de Riesgos Estratégicos", apodo: "Asesino", perfil: "Lic. en Actuaría, especialidad en administración de riesgos", aporta: "Busca el golpe que mataría al negocio y propone cómo blindarse antes de que alguien lo dé." },
+      { id: "estafador", puesto: "Especialista en Prevención de Fraude", apodo: "Estafador", perfil: "Contador Público, especialidad en auditoría forense", aporta: "Sabe qué hace que alguien confíe sin verificar, y detecta dónde abusarían de nuestros usuarios." },
+      { id: "ladron", puesto: "Especialista en Pruebas de Intrusión", apodo: "Ladrón", perfil: "Ing. en Ciberseguridad, especialidad en hackeo ético", aporta: "Ve el valor que nadie vigila y las fugas; además \"roba como artista\" buenas ideas de otras industrias." },
+      { id: "policia", puesto: "Investigador de Cumplimiento", apodo: "Agente de policía", perfil: "Lic. en Criminología o Derecho", aporta: "No acepta afirmaciones sin evidencia: exige registro, rastro y un protocolo para cuando algo falla." },
+    ] },
+];
+
+// ================== ÍNDICE ==================
+const index = {};     // id -> { p, unidad, area, rol }
+const UNIDADES = [];  // destinos de una orden
+index[CEO.id] = { p: CEO, unidad: null, area: null, rol: "CEO" };
+DIRECCION.miembros.forEach(p => index[p.id] = { p, unidad: DIRECCION, area: DIRECCION, rol: "Dirección" });
+AREAS.forEach(a => {
+  UNIDADES.push(a);
+  index[a.lider.id] = { p: a.lider, unidad: a, area: a, rol: "Líder" };
+  a.miembros.forEach(p => index[p.id] = { p, unidad: a, area: a, rol: "Miembro" });
+  (a.equipos || []).forEach(e => {
+    e.area = a; e.esEquipo = true; UNIDADES.push(e);
+    e.miembros.forEach(p => index[p.id] = { p, unidad: e, area: a, rol: p.id === e.coordina ? "Coordinador" : "Miembro" });
+  });
+});
+const TODOS = Object.values(index).map(x => x.p).filter(p => p.id !== "ceo");
+
+// ================== ESTADO ==================
+const KEY = "masteragent.organigrama.reales";
+const reales = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+let seleccionado = null, animando = false;
+const $ = s => document.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const soloReales = () => $("#soloReales").checked;
+const visible = p => p.id === "ceo" || !soloReales() || reales.has(p.id);
+const nombreUnidad = u => u.esEquipo ? u.area.nombre + " › " + u.nombre : u.nombre;
+
+// ================== RENDER ==================
+function card(p, extra = "", accent) {
+  const c = el("div", ("card " + extra).trim());
+  c.dataset.id = p.id;
+  if (accent) c.style.setProperty("--accent", accent);
+  c.appendChild(el("div", "t", p.puesto));
+  if (p.apodo) c.appendChild(el("div", "a", "Piensa como: " + p.apodo));
+  if (index[p.id].rol === "Coordinador") c.appendChild(el("div", "coord", "Coordina el equipo"));
+  if (reales.has(p.id)) c.classList.add("real");
+  if (p.id === seleccionado) c.classList.add("selected");
+  c.title = p.aporta;
+  c.addEventListener("click", () => seleccionar(p.id));
+  return c;
+}
+
+function listaMiembros(personas, color) {
+  const ul = el("ul", "members");
+  personas.forEach(p => { const li = el("li"); li.appendChild(card(p, "", color)); ul.appendChild(li); });
+  return ul;
+}
+
+function render() {
+  const tree = $("#tree"); tree.innerHTML = "";
+  tree.appendChild(card(CEO, "ceo"));
+  tree.appendChild(el("div", "stem"));
+
+  const dir = el("div", "direccion");
+  dir.appendChild(el("div", "tag", "Dirección"));
+  const row = el("div", "dir-staff");
+  const dv = DIRECCION.miembros.filter(visible);
+  dv.forEach(p => row.appendChild(card(p)));
+  if (!dv.length) row.appendChild(el("div", "hint", "Sin puestos reales marcados"));
+  dir.appendChild(row); tree.appendChild(dir);
+  tree.appendChild(el("div", "stem"));
+
+  const ramas = el("div", "branches");
+  AREAS.forEach(a => {
+    const lv = visible(a.lider);
+    const ms = a.miembros.filter(visible);
+    const eqs = (a.equipos || []).map(e => ({ e, ms: e.miembros.filter(visible) })).filter(x => x.ms.length);
+    if (soloReales() && !lv && !ms.length && !eqs.length) return;
+    const col = el("div", "branch" + (a.equipos ? " wide" : ""));
+    col.style.setProperty("--accent", a.color);
+    col.appendChild(el("div", "bname", a.nombre));
+    if (lv) col.appendChild(card(a.lider, "leader", a.color));
+    if (ms.length) col.appendChild(listaMiembros(ms, a.color));
+    if (eqs.length) {
+      col.appendChild(el("div", "stem"));
+      const sub = el("div", "branches");
+      eqs.forEach(({ e, ms }) => {
+        const t = el("div", "branch");
+        t.appendChild(el("div", "team-name", e.nombre));
+        const coord = ms.find(p => p.id === e.coordina);
+        const resto = ms.filter(p => p.id !== e.coordina);
+        if (coord) t.appendChild(card(coord, "", a.color));
+        if (resto.length) t.appendChild(listaMiembros(resto, a.color));
+        sub.appendChild(t);
+      });
+      col.appendChild(sub);
+    }
+    ramas.appendChild(col);
+  });
+  tree.appendChild(ramas);
+  actualizarCuenta();
+}
+
+// ================== DETALLE ==================
+function seleccionar(id) {
+  seleccionado = id;
+  const { p, unidad, area, rol } = index[id];
+  const reportaA = id === "ceo" ? "—"
+    : rol === "Dirección" ? "CEO"
+    : rol === "Líder" ? "Dirección"
+    : unidad.esEquipo && rol !== "Coordinador" ? index[unidad.coordina].p.puesto
+    : area.lider.puesto;
+  const box = $("#detail"); box.innerHTML = "";
+  box.appendChild(el("h2", null, "Puesto"));
+  box.appendChild(el("h3", null, p.puesto));
+  const campo = (k, v) => { box.appendChild(el("div", "k", k)); box.appendChild(el("div", null, v)); };
+  campo("Área", id === "ceo" ? "Dirección general" : nombreUnidad(unidad));
+  campo("Función en la cadena", rol);
+  if (p.apodo) campo("Piensa como", p.apodo);
+  campo(p.apodo ? "Qué aporta al pensar así" : "Qué aporta", p.aporta);
+  campo("Perfil de egreso", p.perfil);
+  campo("Reporta a", reportaA);
+  if (id !== "ceo") {
+    const lab = el("label", "chk"); lab.style.cssText = "color:var(--ink);margin-top:12px";
+    const chk = el("input"); chk.type = "checkbox"; chk.checked = reales.has(id);
+    chk.addEventListener("change", () => { chk.checked ? reales.add(id) : reales.delete(id); localStorage.setItem(KEY, JSON.stringify([...reales])); render(); });
+    lab.appendChild(chk); lab.appendChild(document.createTextNode(" Puesto real")); box.appendChild(lab);
+  }
+  document.querySelectorAll(".card.selected").forEach(c => c.classList.remove("selected"));
+  document.querySelector(`.card[data-id="${id}"]`)?.classList.add("selected");
+}
+function actualizarCuenta() { $("#cuenta").textContent = `${reales.size} de ${TODOS.length} puestos marcados como reales.`; }
+
+// ================== CADENA DE INSTRUCCIONES ==================
+function poblarDestinos() {
+  $("#destino").innerHTML = '<option value="auto">Destino: automático</option>' +
+    UNIDADES.map(u => `<option value="${u.id}">${u.esEquipo ? "↳ " : ""}${u.nombre}</option>`).join("");
+}
+function enrutar(texto) {
+  const t = texto.toLowerCase(); let mejor = null, pts = 0;
+  UNIDADES.forEach(u => { const n = u.claves.filter(k => t.includes(k)).length; if (n > pts) { mejor = u; pts = n; } });
+  return mejor || AREAS[0];
+}
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+function iluminar(ids) {
+  document.querySelectorAll(".card.lit").forEach(c => c.classList.remove("lit"));
+  ids.forEach(id => document.querySelector(`.card[data-id="${id}"]`)?.classList.add("lit"));
+}
+async function enviar() {
+  if (animando) return;
+  const texto = $("#orden").value.trim() || "Orden sin texto";
+  const destino = $("#destino").value;
+  const u = destino === "auto" ? enrutar(texto) : UNIDADES.find(x => x.id === destino);
+  const area = u.esEquipo ? u.area : u;
+  const ok = p => !soloReales() || reales.has(p.id);
+  const dirIds = DIRECCION.miembros.filter(ok).map(p => p.id);
+  const lider = ok(area.lider) ? area.lider : null;
+  const coord = u.esEquipo && ok(index[u.coordina].p) ? index[u.coordina].p : null;
+  const miembros = u.miembros.filter(p => ok(p) && (!coord || p.id !== coord.id));
+  const revisa = coord || lider;
+
+  const pasos = [
+    { ids: ["ceo"], txt: `CEO emite la orden a la Dirección: «${texto}»` },
+    { ids: dirIds, txt: `Dirección la analiza y la canaliza a ${nombreUnidad(u)}${destino === "auto" ? " (automático)" : ""}` },
+  ];
+  if (lider) pasos.push({ ids: [lider.id], txt: `${lider.puesto} la recibe${u.esEquipo ? " y la asigna al " + u.nombre : " y la reparte"}` });
+  if (coord) pasos.push({ ids: [coord.id], txt: `${coord.puesto} coordina al equipo y reparte las tareas` });
+  if (miembros.length) {
+    pasos.push({ ids: miembros.map(p => p.id), txt: "Ejecutan: " + miembros.map(p => p.puesto).join(", ") });
+    pasos.push({ ids: revisa ? [revisa.id] : dirIds, txt: `Entregan a ${revisa ? revisa.puesto : "la Dirección"}, que revisa` });
+  }
+  if (coord && lider) pasos.push({ ids: [lider.id], txt: `${coord.puesto} entrega a ${lider.puesto}` });
+  if (lider) pasos.push({ ids: dirIds, txt: `${lider.puesto} entrega a la Dirección, que revisa` });
+  pasos.push({ ids: ["ceo"], txt: "Dirección entrega al CEO para su aceptación" });
+
+  const log = $("#log"); log.innerHTML = "";
+  const items = pasos.map(p => { const li = el("li", null, p.txt); log.appendChild(li); return li; });
+  animando = true; $("#enviar").disabled = true; $("#tree").classList.add("dimmed");
+  for (let i = 0; i < pasos.length; i++) {
+    items.forEach((li, j) => { li.classList.toggle("on", j === i); li.classList.toggle("done", j < i); });
+    iluminar(pasos[i].ids);
+    document.querySelector(".card.lit")?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    await esperar(1300);
+  }
+  items.forEach(li => { li.classList.remove("on"); li.classList.add("done"); });
+  iluminar([]); $("#tree").classList.remove("dimmed");
+  animando = false; $("#enviar").disabled = false;
+}
+
+// ================== EVENTOS ==================
+$("#soloReales").addEventListener("change", render);
+$("#enviar").addEventListener("click", enviar);
+$("#orden").addEventListener("keydown", e => { if (e.key === "Enter") enviar(); });
+$("#copiar").addEventListener("click", async () => {
+  const lineas = TODOS.filter(p => reales.has(p.id)).map(p =>
+    `- ${nombreUnidad(index[p.id].unidad)}: ${p.puesto}${p.apodo ? " (piensa como " + p.apodo + ")" : ""}`);
+  const texto = lineas.length ? "Puestos reales:\n" + lineas.join("\n") : "Ningún puesto marcado como real.";
+  try { await navigator.clipboard.writeText(texto); $("#copiar").textContent = "¡Copiado!"; }
+  catch { console.log(texto); $("#copiar").textContent = "Ver consola"; }
+  setTimeout(() => $("#copiar").textContent = "Copiar lista", 1500);
+});
+$("#limpiar").addEventListener("click", () => { reales.clear(); localStorage.setItem(KEY, "[]"); render(); if (seleccionado) seleccionar(seleccionado); });
+
+poblarDestinos();
+render();
+</script>
+</body>
+</html>

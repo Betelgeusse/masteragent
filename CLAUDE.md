@@ -8,6 +8,12 @@ Todas las sesiones de trabajo se abren desde esta carpeta. Los proyectos viven e
 - `projects/README.md` — registro de proyectos (ruta, estado, stack). Un archivo `projects/<nombre>.md` por proyecto: qué es, dónde está su fuente de verdad, decisiones y relación con otros proyectos.
 - `knowledge/` — conocimiento reutilizable entre proyectos (flujo de trabajo, arquitectura, diseño, preferencias del autor). Cada archivo, un tema.
 
+- `agentes/` — sistema de agentes Rol × Postura con modo panel. Reglas en `agentes/README.md`.
+
+## Agentes (obligatorio)
+- Antes de cada operación, aplicar `agentes/README.md`: panel por defecto; directo solo para lo trivial.
+- **Siempre proponer el panel (agentes, posturas y qué se espera de cada uno) y esperar el OK del autor antes de lanzarlo.**
+
 ## Reglas
 - Idioma: conversación y documentos en español (el autor a veces escribe en inglés; responder en español).
 - Antes de trabajar en un proyecto: leer `projects/<nombre>.md` y luego el `CLAUDE.md` del propio proyecto. La fuente de verdad del producto vive en el repo del proyecto, no aquí.
