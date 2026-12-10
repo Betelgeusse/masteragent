@@ -1,0 +1,25 @@
+# Nightingale
+
+Asistente de hogar cliente-servidor (web/PWA + API), multi-hogar desde el día 1. Se define a partir de piezas de `/hogar` (app wedding).
+
+- **Ruta:** `../nightingale`
+- **Fuente de verdad:** `../nightingale/docs/` (empezar por `docs/README.md`). `CLAUDE.md` del repo apunta ahí.
+- **Estado:** definición. `docs/pendientes.md` sin decisiones abiertas; roadmap en `docs/10-roadmap.md` (Fase 0 = fundaciones, aún no iniciada).
+- **MVP:** tres módulos — Actividades (`12`), Finanzas (`13`), Proyectos (`14`) — conectados por redirección con query params (ADR 0008).
+
+## De dónde sale cada módulo (wedding `/hogar` → Nightingale)
+| Nightingale | Piezas de `/hogar` (`../wedding/src/hogar/`) |
+|---|---|
+| Actividades (`12-activities.md`) | Actividades (periódicas, labores, únicas), Solicitudes, Calendario, Compras críticas |
+| Finanzas (`13-finance.md`) | Dinero: bolsas, categorías, gastos, apartados, deudas (por categoría), cuentas, quincenas, reparto, pagos periódicos, fondo de reserva, compras próximas |
+| Proyectos (`14-projects.md`) | Proyectos: tareas anidadas, etapas, líneas de actividades, bloqueos, metas de avance |
+| Fuera del MVP | Mandado, Lectura, Idiomas, Nutrición, Entreno, Libertad financiera, Notas |
+
+Regla del producto (de `01-producto.md`): un módulo de /hogar entra solo cuando su objetivo está definido y no se cruza con otro.
+
+## Diferencias clave con /hogar
+| /hogar | Nightingale |
+|---|---|
+| Estático, un usuario, localStorage, JSON único con merge por id | Cliente-servidor, multi-hogar, PostgreSQL con RLS |
+| React islands en Astro | Angular 21 (signals, zoneless) |
+| Sin backend | Fastify + OpenAPI desde Zod + TypeORM |
