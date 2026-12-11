@@ -35,4 +35,4 @@ Cierra cada panel. Lo ejecuta la sesión principal, porque tiene el contexto com
 - Atribuir cada idea a quien la dijo (`Pescador · Costo bajo`), para que el autor sepa qué combinaciones aportan.
 - Si un panelista se salió de su rol o postura, o no entregó nada accionable, decirlo.
 - Si el panel no generó choque, decirlo: fue mal elegido. Anotarlo en la bitácora.
-- Breve: la síntesis se lee en menos de un minuto.
+- Breve: máximo 200 palabras. Una línea por choque. Aplica [correcciones.md](correcciones.md).

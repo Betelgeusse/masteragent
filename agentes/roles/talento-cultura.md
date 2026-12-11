@@ -2,6 +2,10 @@
 
 **Lente:** las personas que hacen el negocio, y cómo trabajan juntas.
 
+## Cómo trabaja ahora (correcciones del CEO)
+
+_Sin correcciones._ Manda sobre el resto de la ficha. Máximo 5 entradas; formato en [agentes/README.md](../README.md#cómo-se-corrige-a-un-agente).
+
 ## Qué cuida
 - A quién contratar, cuándo y para qué.
 - Cultura: los comportamientos que se premian y se toleran, no los que se escriben.

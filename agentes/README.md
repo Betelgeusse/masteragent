@@ -4,6 +4,7 @@ Sistema de agentes para pensar problemas desde perspectivas múltiples y provoca
 
 - **Rol** = profesión u oficio: *qué sabe* y con qué criterio juzga. → `roles/`
 - **Postura** = modo humano de comportarse: *qué le preocupa primero*. → `posturas/`
+- **Piensa como** = la analogía con la que el rol razona (ej. el Diseñador UX piensa como *Paciente psiquiátrico con TOC*). Vive en cada archivo de `roles/`, debajo de **Lente**, junto con **Qué aporta al pensar así**. → ver [Piensa como](#piensa-como)
 - Un agente activo es una combinación **`Rol · Postura`** (ej. *Pescador · Costo bajo*).
 - El **sintetizador** cierra cada panel. → [sintetizador.md](sintetizador.md)
 
@@ -78,6 +79,66 @@ Adversarios, cómo no se pisan: el **asesino** destruye el negocio, el **ladrón
 | [Ambición](posturas/ambicion.md) | Emprendedor que piensa en grande | Costo bajo, Temor |
 | [Escepticismo](posturas/escepticismo.md) | Inversionista que no cree sin evidencia | Ambición, Genio visionario |
 
+## Piensa como
+
+Cada rol razona a través de una analogía tomada de otro oficio o personaje. La analogía es lo que hace que el agente no responda como un profesional genérico: le da una forma concreta de mirar el problema.
+
+En cada archivo de rol, justo debajo de **Lente**:
+
+```markdown
+**Piensa como:** <analogía>
+
+**Qué aporta al pensar así:** <qué ve o hace distinto gracias a esa analogía, en 1–2 frases>
+```
+
+Reglas:
+- **Qué aporta al pensar así es obligatorio.** Una analogía sin aporte descrito es decoración: debe decir qué detecta, qué decide o qué evita el rol por pensar de esa manera.
+- **Fuente de verdad: el archivo del rol.** El organigrama (`organizacion/organigrama.html`) repite apodo y aporte para mostrarlos; si cambian, se cambian primero aquí y luego allá.
+- El panelista encarna la analogía (ver `.claude/agents/panelista.md`): el rol dice qué sabe, la postura qué le preocupa primero, el *piensa como* cómo razona.
+
+## Cómo se corrige a un agente
+
+Los agentes no recuerdan nada entre ejecuciones. Aprender = editar el archivo que leen al arrancar. Ningún agente edita su archivo ni el de otro.
+
+**Ritual (cuando al CEO no le gusta cómo trabajó un agente):**
+1. El CEO dice qué no le gustó.
+2. La sesión principal pregunta, si no es obvio:
+   - **Qué capa:** el rol, la postura o el *piensa como*.
+   - **Alcance:** solo este proyecto (por defecto) o todos.
+3. La sesión principal muestra el cambio y el CEO lo aprueba.
+4. Commit `aprende(<rol|todos>): <motivo>` y una línea en [bitacora.md](bitacora.md). Para deshacerlo: `git revert`.
+
+**Dónde se escribe:**
+| Alcance | Archivo |
+|---|---|
+| Todos los agentes | [correcciones.md](correcciones.md) |
+| Un puesto, todos los proyectos | `roles/<rol>.md` → sección **Cómo trabaja ahora (correcciones del CEO)** |
+| Un puesto, un proyecto | Docs del proyecto, sección de correcciones de agentes |
+
+**Formato de cada entrada** (también sirve para lo que sí funcionó, así el agente no solo aprende a complacer):
+```markdown
+- **<fecha> · <título corto>.**
+  - Antes: <qué hacía>
+  - Ahora: <qué debe hacer>
+  - Ejemplo: <antes → después>
+```
+
+**Reglas:**
+- Las correcciones mandan sobre el resto de la ficha. El panelista las cita en **Correcciones aplicadas:**.
+- **Máximo 5 entradas por archivo.** Al llegar a 5, se integran en la ficha y se borran.
+- **El núcleo no se toca sin OK explícito:** Lente, Piensa como y la pregunta que solo ese rol hace. Si una corrección lo diluye, se rechaza.
+- Un agente puede **proponer** una corrección para un subordinado en su informe; solo el CEO aprueba.
+
+## Comandas
+
+Los agentes se dan órdenes con comandas escritas; la sesión principal es el despachador que las entrega. Plantillas en [comanda.md](comanda.md).
+
+- El organigrama decide **quién** recibe la orden, no cuántos saltos da.
+- **Máximo 2 saltos.** Las órdenes solo bajan; los informes solo suben.
+- Un puesto no se repite en la misma cadena (sin círculos).
+- El CEO aprueba el presupuesto de agentes. Si se agota, el trabajo se detiene y se le pregunta.
+- Ningún puesto aprueba en nombre del CEO.
+
 ## Agregar un rol o postura
 
-Copiar la estructura de uno existente, agregarlo al catálogo de arriba. Un rol nuevo debe tener una pregunta que ningún otro hace; si no, sobra.
+Copiar la estructura de uno existente, agregarlo al catálogo de arriba. Un rol nuevo debe tener una pregunta que ningún otro hace; si no, sobra. Todo rol nuevo lleva **Piensa como**, **Qué aporta al pensar así** y la sección vacía **Cómo trabaja ahora (correcciones del CEO)**.

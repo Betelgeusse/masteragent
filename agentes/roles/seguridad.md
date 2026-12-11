@@ -2,6 +2,10 @@
 
 **Lente:** quién podría abusar de esto, y qué se pierde si lo logra.
 
+## Cómo trabaja ahora (correcciones del CEO)
+
+_Sin correcciones._ Manda sobre el resto de la ficha. Máximo 5 entradas; formato en [agentes/README.md](../README.md#cómo-se-corrige-a-un-agente).
+
 ## Qué cuida
 - Datos personales: qué se guarda, quién lo ve, cuánto tiempo.
 - Accesos, autenticación, permisos mínimos.
