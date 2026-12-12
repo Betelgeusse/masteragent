@@ -39,3 +39,11 @@
 - Playwright carga su config como CommonJS: nada de `import.meta` en archivos que importe el config.
 - Web y api en el mismo origen (`/api` + proxy en dev): sin CORS.
 - CSS: las utilidades de Tailwind van en `@layer`; los estilos de componentes sin capa les ganan (`lg:hidden` no oculta un `.icon-btn`). Para mostrar u ocultar por tamaño, usar una clase propia con media query.
+
+## Repetición y fechas (Nightingale, 2026-12-12)
+- **Repetición = regla, no lista de fechas:** se expande al consultar con una sola función pura (rango → ocurrencias); solo se guarda lo que alguien tocó, identificado por la fecha que produjo la regla.
+- **Esa identidad es el día civil en la zona del tenant, no un instante:** con un instante, cambiar la zona o el horario de verano mueve la identidad y una ocurrencia hecha vuelve a salir pendiente (pago doble).
+- **Días que no existen** (31 en febrero, 5.º martes) caen en el último que sí existe; RFC 5545 se salta el mes, y una renta nunca debe desaparecer sin aviso.
+- **RRULE:** subconjunto propio validado (solo lo que produce el formulario, lo demás se rechaza) en vez de una librería; la conversión día + hora ↔ instante con `Intl` basta (hora inexistente → primera válida del día; hora repetida → la primera).
+- **Varios responsables:** una parte por persona; definir en un solo lugar el estatus derivado (incluido rechazado) y qué pasa con la parte de quien se quita, antes de guardar datos: corregirlo después reescribe historial.
+- Antes de modelar fechas, un agente adversario (*Gran maestro · Temor*) que liste casos borde como Dado/Cuando/Entonces encontró 9 huecos de producto que el doc no resolvía.
