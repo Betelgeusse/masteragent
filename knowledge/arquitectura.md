@@ -39,6 +39,7 @@
 - Playwright carga su config como CommonJS: nada de `import.meta` en archivos que importe el config.
 - Web y api en el mismo origen (`/api` + proxy en dev): sin CORS.
 - CSS: las utilidades de Tailwind van en `@layer`; los estilos de componentes sin capa les ganan (`lg:hidden` no oculta un `.icon-btn`). Para mostrar u ocultar por tamaño, usar una clase propia con media query.
+- CSS: una clase del sistema de diseño con nombre de utilidad de Tailwind (`row-2`, `grow`, `hidden`…) recibe **también** la utilidad, y aplica todo lo que no choque (`row-2` sumó `grid-row: 2` y movió un campo). Síntoma: el orden visual no es el del DOM. Excluirla con `@source not inline('row-2')`. Para diagnosticar, revisar con `getComputedStyle` en el navegador, no releyendo el CSS propio.
 
 ## Repetición y fechas (Nightingale, 2026-12-12)
 - **Repetición = regla, no lista de fechas:** se expande al consultar con una sola función pura (rango → ocurrencias); solo se guarda lo que alguien tocó, identificado por la fecha que produjo la regla.
