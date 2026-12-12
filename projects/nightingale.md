@@ -4,7 +4,7 @@ Asistente de hogar cliente-servidor (web/PWA + API), multi-hogar desde el día 1
 
 - **Ruta:** `../nightingale`
 - **Fuente de verdad:** `../nightingale/docs/` (empezar por `docs/README.md`). `CLAUDE.md` del repo apunta ahí.
-- **Estado:** construcción. Plan paso a paso en `docs/17-plan.md`. Al 2026-12-12: Fase 1 completa salvo 1.4 (probar con Docker) y 1.10 (protección de `main`, depende de 0.2: repo público o privado). Fase 2: api completa (2.1–2.7: cuentas, sesiones, perfil, hogares, invitaciones, roles, personas, categorías); web 2.8 (login, crear cuenta, código, recuperar) y 2.9 (hogares, selector, invitar y aceptar) hechos; falta 2.10 (ajustes y perfil).
+- **Estado:** construcción. Plan paso a paso en `docs/17-plan.md`. Al 2026-12-12: Fase 1 completa salvo 1.4 (probar con Docker) y 1.10 (protección de `main`, depende de 0.2: repo público o privado). Fase 2: api completa (2.1–2.7: cuentas, sesiones, perfil, hogares, invitaciones, roles, personas, categorías); web 2.8–2.10 hechos: **Fase 2 completa** (pendiente: lista de dispositivos en Perfil, falta endpoint). Sigue la Fase 3 (Actividades).
 - **MVP:** tres módulos — Actividades (`12`), Finanzas (`13`), Proyectos (`14`) — conectados por redirección con query params (ADR 0008).
 
 ## De dónde sale cada módulo (wedding `/hogar` → Nightingale)

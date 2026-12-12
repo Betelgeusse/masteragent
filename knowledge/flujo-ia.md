@@ -28,3 +28,8 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 ## Git (preferencia del autor, 2026-12-12)
 - El autor no hace PRs ni merges. Ramas solo si el agente hace el merge y las mantiene; si no, directo en `main`.
 - Al cerrar trabajo en rama: commit, merge a `main` (fast-forward) y borrar la rama. Push solo si lo pide.
+
+## Revisores de UX (lección Nightingale, 2026-12-12)
+- Al lanzar un revisor de UX, **pegarle las reglas de tono y de interacción del proyecto** (no solo "contra docs/07"): en 2.8–2.9 el revisor propuso preguntas, párrafos y confirmaciones que el doc prohíbe, y se aplicaron. Antes de aplicar una sugerencia, contrastarla con las reglas del proyecto: los docs ganan.
+- Ediciones con script después de Prettier: **verificar cuántas veces se reemplazó** (o `assert`). Un reemplazo que no encontró nada dejó una prueba pasando sin comprobar nada.
+
