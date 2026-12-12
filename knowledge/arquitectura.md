@@ -47,3 +47,12 @@
 - **RRULE:** subconjunto propio validado (solo lo que produce el formulario, lo demás se rechaza) en vez de una librería; la conversión día + hora ↔ instante con `Intl` basta (hora inexistente → primera válida del día; hora repetida → la primera).
 - **Varios responsables:** una parte por persona; definir en un solo lugar el estatus derivado (incluido rechazado) y qué pasa con la parte de quien se quita, antes de guardar datos: corregirlo después reescribe historial.
 - Antes de modelar fechas, un agente adversario (*Gran maestro · Temor*) que liste casos borde como Dado/Cuando/Entonces encontró 9 huecos de producto que el doc no resolvía.
+
+## Contrato API desde Zod sin dependencias (Nightingale, 2026-12-12)
+- Un **registro de rutas** en el paquete de contratos (`defineRoute({method, path, params, query, body, responses})`) es la única fuente: el servidor registra cada ruta desde su definición, OpenAPI 3.1 sale de `z.toJSONSchema` y el cliente toma sus tipos del mismo registro. Sin generadores ni librerías extra.
+- Dos ganchos convierten las pruebas existentes en pruebas de contrato: la api **no arranca** con una ruta que no está en el registro (`onRoute`), y fuera de prod **valida cada respuesta 2xx** contra su esquema (`onSend`), así que las pruebas HTTP y los E2E también prueban el contrato. Las rutas de prueba se marcan como exentas.
+- Los archivos generados (`openapi.json`, la tabla de rutas) se versionan, y una prueba los compara con lo que se regenera.
+- El cliente web no debe cargar zod: en tiempo de ejecución usa una tabla generada (método + ruta) y de los esquemas solo toma tipos. La tabla va en **su propia entrada de `exports`** y se pasa como argumento: el bundler de Angular (esbuild) no resolvió un import relativo sin extensión dentro del paquete del workspace. Hasta entonces la web solo importaba tipos, que se borran al compilar, por eso nunca había fallado.
+- En un repositorio, `UPDATE … WHERE version = $n` con TypeORM `query()` no devuelve las filas afectadas: hay que envolverlo en un CTE (`with u as (update … returning 1) select count(*) from u`).
+- Con PostgreSQL, las columnas `date` se leen como `::text`: node-pg las convierte a medianoche local y puede mover el día.
+

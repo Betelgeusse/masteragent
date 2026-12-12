@@ -4,7 +4,7 @@ Asistente de hogar cliente-servidor (web/PWA + API), multi-hogar desde el día 1
 
 - **Ruta:** `../nightingale`
 - **Fuente de verdad:** `../nightingale/docs/` (empezar por `docs/README.md`). `CLAUDE.md` del repo apunta ahí.
-- **Estado:** construcción. Plan paso a paso en `docs/17-plan.md`. Al 2026-12-12: Fase 1 completa salvo 1.4 (probar con Docker) y 1.10 (protección de `main`, depende de 0.2: repo público o privado). Fase 2: api completa (2.1–2.7: cuentas, sesiones, perfil, hogares, invitaciones, roles, personas, categorías); web 2.8–2.10 hechos: **Fase 2 completa** (pendiente: lista de dispositivos en Perfil, falta endpoint). Fase 3: 3.1 hecho (dominio de actividades, 7 decisiones nuevas en docs/02); sigue 3.2 (casos de uso + REST + OpenAPI).
+- **Estado:** construcción. Plan paso a paso en `docs/17-plan.md`. Al 2026-12-12: Fase 1 completa salvo 1.4 (probar con Docker) y 1.10 (protección de `main`, depende de 0.2: repo público o privado). Fase 2: api completa (2.1–2.7: cuentas, sesiones, perfil, hogares, invitaciones, roles, personas, categorías); web 2.8–2.10 hechos: **Fase 2 completa** (pendiente: lista de dispositivos en Perfil, falta endpoint). Fase 3: 3.1 hecho (dominio de actividades, 7 decisiones nuevas en docs/02); 3.2 hecho (OpenAPI de todo el proyecto desde Zod, migración 0005 por día civil, 14 casos de uso de actividades con integración en Postgres, rutas REST y cliente tipado `ApiClient.call()`); sigue 3.3 (web: tablero Únicas · Periódicas · Solicitudes y Por agendar).
 - **MVP:** tres módulos — Actividades (`12`), Finanzas (`13`), Proyectos (`14`) — conectados por redirección con query params (ADR 0008).
 
 ## De dónde sale cada módulo (wedding `/hogar` → Nightingale)
