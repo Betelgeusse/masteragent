@@ -37,6 +37,7 @@
 - Reglas de tiempo (60 s entre códigos) en E2E: correr los registros al pasado por SQL, no `sleep`.
 - Angular: dos rutas `''` con hijos (layout de auth y shell) — va primero la que tiene hijo `''`; si no, el otro layout coincide vacío.
 - Playwright carga su config como CommonJS: nada de `import.meta` en archivos que importe el config.
+- Una regla de base (`check`) que parece obvia puede bloquear un caso de uso real: `valid_until > valid_from` impedía pausar algo el día en que empieza. Al diseñar rangos `[desde, hasta)`, decidir desde el inicio si el rango vacío significa algo (aquí: "pausada antes de empezar") y probar "crear y de inmediato deshacer/pausar" de punta a punta.
 - Esperar un estado "cerrado" (aviso con Deshacer, panel) pasa al instante si todavía no abrió: esperar primero a que abra y luego a que cierre. Si una E2E falla a veces, abrir la traza (`trace: 'retain-on-failure'`) y leer las llamadas de red con sus tiempos antes de tocar el código: separa "la app no mandó" de "la prueba no esperó".
 - Web y api en el mismo origen (`/api` + proxy en dev): sin CORS.
 - CSS: las utilidades de Tailwind van en `@layer`; los estilos de componentes sin capa les ganan (`lg:hidden` no oculta un `.icon-btn`). Para mostrar u ocultar por tamaño, usar una clase propia con media query.
