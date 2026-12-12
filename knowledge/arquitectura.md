@@ -31,3 +31,11 @@
 - **Datos personales en nombres de respaldo:** nunca derivar un nombre visible del correo; usar un neutro ("Miembro <código>").
 - **TypeORM:** `query()` con `UPDATE … RETURNING` devuelve `[filas, cuenta]`, no las filas: envolver en CTE + `select count(*)`. Un error de un índice único (`23505`) debe responder 409, no 500. No registrar `parameters` de los errores de consulta.
 - **`execute` siempre `async`:** si valida antes de abrir la transacción y no es `async`, el error se lanza síncrono y escapa a quien espera una promesa rechazada.
+
+## Web + E2E (Nightingale, 2026-12-12)
+- E2E contra una **pila desechable real** (Postgres embebido/Docker + api de verdad en `env: dev`), no contra mocks. Los códigos por correo se leen del registro de envíos en la base: así no hacen falta rutas "solo para pruebas".
+- Reglas de tiempo (60 s entre códigos) en E2E: correr los registros al pasado por SQL, no `sleep`.
+- Angular: dos rutas `''` con hijos (layout de auth y shell) — va primero la que tiene hijo `''`; si no, el otro layout coincide vacío.
+- Playwright carga su config como CommonJS: nada de `import.meta` en archivos que importe el config.
+- Web y api en el mismo origen (`/api` + proxy en dev): sin CORS.
+
