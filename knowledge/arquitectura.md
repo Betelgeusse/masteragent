@@ -52,7 +52,11 @@
 - Un **registro de rutas** en el paquete de contratos (`defineRoute({method, path, params, query, body, responses})`) es la única fuente: el servidor registra cada ruta desde su definición, OpenAPI 3.1 sale de `z.toJSONSchema` y el cliente toma sus tipos del mismo registro. Sin generadores ni librerías extra.
 - Dos ganchos convierten las pruebas existentes en pruebas de contrato: la api **no arranca** con una ruta que no está en el registro (`onRoute`), y fuera de prod **valida cada respuesta 2xx** contra su esquema (`onSend`), así que las pruebas HTTP y los E2E también prueban el contrato. Las rutas de prueba se marcan como exentas.
 - Los archivos generados (`openapi.json`, la tabla de rutas) se versionan, y una prueba los compara con lo que se regenera.
-- El cliente web no debe cargar zod: en tiempo de ejecución usa una tabla generada (método + ruta) y de los esquemas solo toma tipos. La tabla va en **su propia entrada de `exports`** y se pasa como argumento: el bundler de Angular (esbuild) no resolvió un import relativo sin extensión dentro del paquete del workspace. Hasta entonces la web solo importaba tipos, que se borran al compilar, por eso nunca había fallado.
+- El frontend no comparte código con el backend: genera sus tipos y una tabla método + ruta desde el `openapi.json` versionado (`openapi-typescript`), y su check falla si no están al día.
 - En un repositorio, `UPDATE … WHERE version = $n` con TypeORM `query()` no devuelve las filas afectadas: hay que envolverlo en un CTE (`with u as (update … returning 1) select count(*) from u`).
 - Con PostgreSQL, las columnas `date` se leen como `::text`: node-pg las convierte a medianoche local y puede mover el día.
+
+## Estructura de repo: preferencia del autor (Nightingale, 2026-12-12)
+- **Solo dos proyectos, `backend/` y `frontend/`, cada uno con su `package.json`, lockfile y `node_modules`.** Nada de paquetes compartidos (`packages/core`, `contracts`, `ui`, `config`) ni dependencias en la raíz. El autor lo pidió explícitamente al ver el monorepo con workspaces: no proponer esa estructura en proyectos nuevos.
+- El contrato cruza por un archivo (`openapi.json`), no por un paquete. Lo que antes vigilaban los `exports` de un paquete (entrar a un módulo solo por su API pública) lo vigila una regla de lint.
 
