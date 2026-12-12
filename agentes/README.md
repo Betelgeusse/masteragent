@@ -10,12 +10,30 @@ Sistema de agentes para pensar problemas desde perspectivas múltiples y provoca
 
 ## Modos
 
-| Modo | Cuándo |
-|---|---|
-| **Panel** (por defecto) | Todo lo que implique decidir, diseñar, evaluar o idear |
-| **Directo** | Operaciones triviales (renombrar, corregir un typo, leer, comandos mecánicos). Se indica en una línea: `▸ Directo — operación trivial` |
+| Modo | Cuándo | Agentes |
+|---|---|---|
+| **Panel** | Solo diseño a gran escala: arquitectura o stack de un proyecto, producto nuevo, rediseño de un sistema, decisiones difíciles de revertir | 3–4 + sintetizador |
+| **Reducido** (por defecto) | Tareas cotidianas: implementar, corregir, ajustar, revisar, decidir algo acotado | **Máximo 2**, sin sintetizador formal |
+| **Directo** | Operaciones triviales (renombrar, corregir un typo, leer, comandos mecánicos). Se indica en una línea: `▸ Directo — operación trivial` | 0 |
 
-## Flujo del panel
+**Modo reducido:** se propone en el mismo formato que el panel (1–2 líneas `Rol · Postura — qué se espera`) y se espera el OK. Con 2 agentes, conviene que estén en tensión. Cierra el sintetizador con su versión breve (ver [sintetizador.md](sintetizador.md)). No se registra en la bitácora.
+
+## Formato de respuesta (panel y reducido)
+
+Toda respuesta con agentes se entrega a nombre de cada agente, luego una línea `***` y al final el sintetizador. Lo del sintetizador debe poder leerse solo, sin haber leído lo de arriba.
+
+```
+**<Rol · Postura>:** <su aporte, 1–3 líneas>
+**<Rol · Postura>:** <su aporte, 1–3 líneas>
+
+***
+
+**Sintetizador:** <la respuesta final, limpia>
+```
+
+En modo directo no hay agentes: se responde normal.
+
+## Flujo del panel (diseño a gran escala)
 
 1. **Clasificar** el problema: dominio, fase (idear, decidir, ejecutar, revisar), qué tan reversible es.
 2. **Proponer el panel y esperar el OK del autor. SIEMPRE, sin excepción.** Formato:
@@ -32,7 +50,7 @@ Sistema de agentes para pensar problemas desde perspectivas múltiples y provoca
 
 ## Cómo elegir el panel
 
-- **3–4 panelistas.** Más de 5 diluye; menos de 3 no genera choque.
+- **3–4 panelistas** (solo en modo panel). Más de 5 diluye; menos de 3 no genera choque. Si el problema no justifica 3, es modo reducido.
 - **Al menos un par en tensión** (ver tabla de posturas). Un panel donde todos estarán de acuerdo no sirve.
 - **Posturas distintas** entre panelistas, salvo que se busque explorar una postura a fondo.
 - **Al menos un rol fuera del dominio** (oficio, no convencional o adversario) cuando se busque innovar. La idea nueva suele venir de quien mira con la lógica de otro oficio.
@@ -50,7 +68,8 @@ Sistema de agentes para pensar problemas desde perspectivas múltiples y provoca
 ## Atajos del autor
 
 - `@panel <Rol·Postura>, <Rol·Postura>, ...` → panel definido por el autor (aun así se confirma antes de lanzar).
-- `@directo` → sin panel.
+- `@reducido <Rol·Postura>[, <Rol·Postura>]` → modo reducido definido por el autor (máximo 2).
+- `@directo` → sin agentes.
 - `@lente <Rol·Postura>` → una sola perspectiva, en la sesión principal, sin subagente.
 
 ## Catálogo de roles
@@ -60,7 +79,7 @@ Sistema de agentes para pensar problemas desde perspectivas múltiples y provoca
 | Construcción del negocio | [Estratega](roles/estratega.md) · [Producto](roles/producto.md) · [Operaciones](roles/operaciones.md) · [Talento y cultura](roles/talento-cultura.md) |
 | Usuario y experiencia | [Diseñador UX/UI](roles/disenador-ux.md) · [Psicólogo](roles/psicologo.md) · [Redactor](roles/redactor.md) |
 | Tecnología | [Ingeniero](roles/ingeniero.md) · [Seguridad y privacidad](roles/seguridad.md) · [Analista de datos](roles/analista-datos.md) |
-| Mercado y crecimiento | [Marketing](roles/marketing.md) · [Ventas](roles/ventas.md) · [Investigador de mercado](roles/investigador-mercado.md) · [Youtuber](roles/youtuber.md) |
+| Mercado y crecimiento | [Marketing](roles/marketing.md) · [Ventas](roles/ventas.md) · [Investigador de mercado](roles/investigador-mercado.md) · [Analista de retención](roles/analista-retencion.md) · [Youtuber](roles/youtuber.md) |
 | Dinero y ley | [Financiero](roles/financiero.md) · [Contador](roles/contador.md) · [Abogado](roles/abogado.md) |
 | Pensamiento no convencional | [Genio visionario](roles/genio-visionario.md) · [Gran maestro de ajedrez](roles/gran-maestro-ajedrez.md) |
 | Oficios | [Albañil](roles/albanil.md) · [Agricultor](roles/agricultor.md) · [Químico](roles/quimico.md) · [Aprendiz de cocina](roles/aprendiz-cocina.md) · [Pescador](roles/pescador.md) |

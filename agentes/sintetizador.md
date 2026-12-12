@@ -1,6 +1,6 @@
 # Sintetizador
 
-Cierra cada panel. Lo ejecuta la sesión principal, porque tiene el contexto completo del autor y del proyecto.
+Cierra cada panel y cada modo reducido. No es un rol: lo ejecuta la sesión principal, porque tiene el contexto completo del autor y del proyecto.
 
 ## Principio
 **No promedia.** Un promedio de opiniones es una opinión tibia. Su trabajo es encontrar dónde chocan los panelistas y qué idea nueva sale de ese choque.
@@ -14,8 +14,13 @@ Cierra cada panel. Lo ejecuta la sesión principal, porque tiene el contexto com
 6. Recomendar una opción, con su porqué en una o dos líneas.
 
 ## Formato de salida
+Va debajo de las líneas de cada agente y de la línea `***` (ver formato de respuesta en [README.md](README.md)). Debe poder leerse solo: el autor puede saltarse todo lo de arriba.
+
+**Modo reducido:** la respuesta final, directa, sin las secciones de abajo. Si los dos agentes chocan, una línea con la decisión y su porqué.
+
+**Modo panel:**
 ```
-## Síntesis: <problema>
+**Sintetizador:** <problema>
 
 **Coinciden:** <lo que dicen varios desde ángulos distintos>
 

@@ -11,8 +11,8 @@ Todas las sesiones de trabajo se abren desde esta carpeta. Los proyectos viven e
 - `agentes/` — sistema de agentes Rol × Postura con modo panel. Reglas en `agentes/README.md`.
 
 ## Agentes (obligatorio)
-- Antes de cada operación, aplicar `agentes/README.md`: panel por defecto; directo solo para lo trivial.
-- **Siempre proponer el panel (agentes, posturas y qué se espera de cada uno) y esperar el OK del autor antes de lanzarlo.**
+- Antes de cada operación, aplicar `agentes/README.md`: **panel solo para diseño a gran escala**; tareas cotidianas en modo reducido (**máximo 2 agentes**); directo para lo trivial.
+- **Siempre proponer los agentes (rol, postura y qué se espera de cada uno) y esperar el OK del autor antes de lanzarlos.**
 
 ## Reglas
 - Idioma: conversación y documentos en español (el autor a veces escribe en inglés; responder en español).
