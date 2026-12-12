@@ -33,3 +33,7 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 - Al lanzar un revisor de UX, **pegarle las reglas de tono y de interacción del proyecto** (no solo "contra docs/07"): en 2.8–2.9 el revisor propuso preguntas, párrafos y confirmaciones que el doc prohíbe, y se aplicaron. Antes de aplicar una sugerencia, contrastarla con las reglas del proyecto: los docs ganan.
 - Ediciones con script después de Prettier: **verificar cuántas veces se reemplazó** (o `assert`). Un reemplazo que no encontró nada dejó una prueba pasando sin comprobar nada.
 
+
+## Al mover carpetas (Nightingale, 2026-12-12)
+- `git mv` de un directorio arrastra también los archivos ignorados (config local con secretos, sesiones guardadas de E2E). Antes de `git add -A`, actualizar las rutas del `.gitignore` y revisar `git status` buscando `config`, `.env` y sesiones.
+- Una reestructura no termina en el código: también skills y sus scripts, CI, comentarios con rutas y el flujo de trabajo. Buscar las rutas viejas con grep en todo el repo y probar cada skill una vez.
