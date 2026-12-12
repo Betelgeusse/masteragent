@@ -22,3 +22,12 @@
 - **Probar SQL sin Docker:** `embedded-postgres` (binarios oficiales de Postgres por npm) levanta un Postgres real para pruebas de integración; `libpg-query` valida solo la sintaxis con el parser de Postgres. Arnés: Testcontainers si hay Docker, embebido si no.
 - **Fronteras hexagonales con lint:** una regla local de ESLint (~60 líneas) que resuelve la ruta importada y compara módulo y capa es más precisa y estable que plugins genéricos; probarla con `RuleTester`.
 - **pnpm 10+** bloquea scripts de instalación: aprobar uno por uno (`pnpm approve-builds <pkg> '!<pkg>'`) y queda en `allowBuilds` de `pnpm-workspace.yaml`.
+
+## Multi-tenant: lecciones de la revisión de seguridad (Nightingale, 2026-12-12)
+- **Lecturas entre tenants** (mis hogares, mis invitaciones): función `SECURITY DEFINER` del dueño, con `search_path` fijo, `revoke ... from public` y `grant execute` solo al rol de la app. Nunca desactivar RLS.
+- **Políticas con `with check` explícito** y una prueba que intente mover una fila a otro tenant.
+- **No revelar qué existe:** no ser miembro = 404, igual que "no existe". Buscar algo entre tenants (p. ej. un usuario por código) solo después de revisar el permiso.
+- **Carreras:** lo que "toma" un recurso compartido (vincular una persona, aceptar una invitación) es un `update ... where <sigue libre>` y se mira cuántas filas cambió; a quien se saca o se borra se le bloquea la fila (`for update`) antes de revisar si está libre. Las invariantes de "uno solo" (un owner por hogar) también van como índice único parcial, no solo en código.
+- **Datos personales en nombres de respaldo:** nunca derivar un nombre visible del correo; usar un neutro ("Miembro <código>").
+- **TypeORM:** `query()` con `UPDATE … RETURNING` devuelve `[filas, cuenta]`, no las filas: envolver en CTE + `select count(*)`. Un error de un índice único (`23505`) debe responder 409, no 500. No registrar `parameters` de los errores de consulta.
+- **`execute` siempre `async`:** si valida antes de abrir la transacción y no es `async`, el error se lanza síncrono y escapa a quien espera una promesa rechazada.
