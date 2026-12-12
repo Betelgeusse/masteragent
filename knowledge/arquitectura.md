@@ -37,6 +37,7 @@
 - Reglas de tiempo (60 s entre códigos) en E2E: correr los registros al pasado por SQL, no `sleep`.
 - Angular: dos rutas `''` con hijos (layout de auth y shell) — va primero la que tiene hijo `''`; si no, el otro layout coincide vacío.
 - Playwright carga su config como CommonJS: nada de `import.meta` en archivos que importe el config.
+- Esperar un estado "cerrado" (aviso con Deshacer, panel) pasa al instante si todavía no abrió: esperar primero a que abra y luego a que cierre. Si una E2E falla a veces, abrir la traza (`trace: 'retain-on-failure'`) y leer las llamadas de red con sus tiempos antes de tocar el código: separa "la app no mandó" de "la prueba no esperó".
 - Web y api en el mismo origen (`/api` + proxy en dev): sin CORS.
 - CSS: las utilidades de Tailwind van en `@layer`; los estilos de componentes sin capa les ganan (`lg:hidden` no oculta un `.icon-btn`). Para mostrar u ocultar por tamaño, usar una clase propia con media query.
 - CSS: una clase del sistema de diseño con nombre de utilidad de Tailwind (`row-2`, `grow`, `hidden`…) recibe **también** la utilidad, y aplica todo lo que no choque (`row-2` sumó `grid-row: 2` y movió un campo). Síntoma: el orden visual no es el del DOM. Excluirla con `@source not inline('row-2')`. Para diagnosticar, revisar con `getComputedStyle` en el navegador, no releyendo el CSS propio.
