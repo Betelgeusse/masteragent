@@ -24,3 +24,7 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 - Cambios mínimos y enfocados.
 - Ante dos opciones razonables: recomendar una, explicar en una línea y preguntar.
 - Escrituras al exterior solo con confirmación.
+
+## Git (preferencia del autor, 2026-12-12)
+- El autor no hace PRs ni merges. Ramas solo si el agente hace el merge y las mantiene; si no, directo en `main`.
+- Al cerrar trabajo en rama: commit, merge a `main` (fast-forward) y borrar la rama. Push solo si lo pide.

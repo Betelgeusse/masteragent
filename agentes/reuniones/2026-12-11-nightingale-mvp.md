@@ -88,6 +88,8 @@
 
 - **CEO:** el botón se llama **Copiar proyecto** (menú ⋯ del proyecto + "Copiar de" en Nuevo proyecto). Doc 14 y contrato (`goal.task_id`) coherentes; spec reescrita (20 requisitos, válida); demo republicada con avance parejo, panel de estatus, Copiar proyecto, Fecha planeada y correcciones de las revisiones.
 
+- **CEO (2026-12-12):** Crear cuenta con código por correo entra al MVP (como en la base visual) y se crea un usuario administrador por defecto. Revierte el aplazamiento del registro; legal (18+, términos, aviso) sigue aplazado.
+
 ## Acuerdos y pendientes
 - **Acuerdo:** MVP = Actividades (con Solicitudes), Finanzas y Proyectos.
 - **Acuerdo:** hogares aislados desde el día 1 (`household_id` + RLS).
