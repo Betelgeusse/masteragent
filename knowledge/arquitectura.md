@@ -38,4 +38,4 @@
 - Angular: dos rutas `''` con hijos (layout de auth y shell) — va primero la que tiene hijo `''`; si no, el otro layout coincide vacío.
 - Playwright carga su config como CommonJS: nada de `import.meta` en archivos que importe el config.
 - Web y api en el mismo origen (`/api` + proxy en dev): sin CORS.
-
+- CSS: las utilidades de Tailwind van en `@layer`; los estilos de componentes sin capa les ganan (`lg:hidden` no oculta un `.icon-btn`). Para mostrar u ocultar por tamaño, usar una clase propia con media query.
