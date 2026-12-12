@@ -36,6 +36,21 @@ Va debajo de las líneas de cada agente y de la línea `***` (ver formato de res
 **Decide el autor:** <la pregunta concreta que solo el autor puede responder, si la hay>
 ```
 
+## Acta
+Toda reunión (panel o conversación del CEO con agentes) se guarda en `agentes/reuniones/AAAA-MM-DD-<proyecto>-<tema-corto>.md`. Se crea al empezar y se actualiza al cerrar cada tema.
+
+```
+# <Tema> · <fecha>
+**Proyecto:** <nombre> · **Asistentes:** <Rol · Postura>, ... · **Convoca:** CEO
+
+## Agenda
+## Intervenciones   ← una línea por idea, atribuida
+## Síntesis         ← el bloque del modo panel
+## Acuerdos y pendientes   ← quién, qué
+```
+
+Al cerrar, una línea en [bitacora.md](bitacora.md) con enlace al acta.
+
 ## Reglas
 - Atribuir cada idea a quien la dijo (`Pescador · Costo bajo`), para que el autor sepa qué combinaciones aportan.
 - Si un panelista se salió de su rol o postura, o no entregó nada accionable, decirlo.

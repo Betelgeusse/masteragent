@@ -20,6 +20,7 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 8. Commit convencional.
 
 ## Reglas
+- **Cada decisión del autor se registra en la documentación del proyecto en el mismo momento**, no al final ni solo en el acta: el doc que corresponda (o `pendientes.md` si abre una pregunta). El acta de la reunión enlaza; no reemplaza a los docs.
 - Cambios mínimos y enfocados.
 - Ante dos opciones razonables: recomendar una, explicar en una línea y preguntar.
 - Escrituras al exterior solo con confirmación.

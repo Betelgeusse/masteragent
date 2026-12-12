@@ -46,7 +46,7 @@ En modo directo no hay agentes: se responde normal.
    ```
 3. **Lanzar** los panelistas en paralelo como subagentes `panelista` (`.claude/agents/panelista.md`). Cada uno arranca sin contexto, así que el prompt debe incluir: rol, postura, el problema completo, el contexto relevante y las rutas de los archivos que debe leer.
 4. **Sintetizar** en la sesión principal (que tiene el contexto completo), siguiendo [sintetizador.md](sintetizador.md).
-5. **Registrar** una línea en [bitacora.md](bitacora.md).
+5. **Registrar** el acta en `reuniones/` y una línea en [bitacora.md](bitacora.md) con su enlace (ver [sintetizador.md](sintetizador.md#acta)).
 
 ## Cómo elegir el panel
 
