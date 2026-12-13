@@ -99,3 +99,8 @@
 - Cuando un cambio de un módulo crea algo de otro (tareas de proyecto = actividades), hacerlo en **una** transacción: la puerta del hogar ofrece `within(tx)` para que el caso de uso del otro módulo reutilice la transacción abierta (revisando otra vez que sea el mismo hogar y la membresía).
 - El que llama define un puerto con lo mínimo (crear, leer estatus, borrar) y un adaptador sobre los casos de uso **públicos** del otro; su dominio no lo importa y sus pruebas unitarias usan un fake. La prueba de integración verifica que un error del otro módulo no deja nada a medias.
 
+
+## Web: título propio de una página y paneles en la URL
+- Si los paneles viven en query params (`?nuevo`, `?editar`), un título de página puesto desde la pantalla (p. ej. el nombre del proyecto) debe **borrarse solo cuando cambia la ruta**, no en cada navegación: abrir un panel también dispara `NavigationEnd`.
+- Una ruta con id (`proyectos/:id`) va **después** de las pestañas fijas del módulo (`proyectos/historial`), o el id se come a la pestaña.
+- Revisar con captura de pantalla antes de cerrar: un `<a>` que sustituye a un `<button>` hereda el azul subrayado de los enlaces; las pruebas no lo ven.
