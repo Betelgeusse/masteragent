@@ -104,3 +104,7 @@
 - Si los paneles viven en query params (`?nuevo`, `?editar`), un título de página puesto desde la pantalla (p. ej. el nombre del proyecto) debe **borrarse solo cuando cambia la ruta**, no en cada navegación: abrir un panel también dispara `NavigationEnd`.
 - Una ruta con id (`proyectos/:id`) va **después** de las pestañas fijas del módulo (`proyectos/historial`), o el id se come a la pestaña.
 - Revisar con captura de pantalla antes de cerrar: un `<a>` que sustituye a un `<button>` hereda el azul subrayado de los enlaces; las pruebas no lo ven.
+
+## Historial que junta dos módulos
+- Cuando un historial mezcla una bitácora propia con el historial de otro módulo, paginar con **un cursor por fuente** (codificados juntos): pedir `limit+1` a cada una desde su cursor, mezclar por fecha, tomar `limit` y avanzar solo el cursor de la fuente cuyos eventos entraron. No repite ni salta, y ninguna fuente conoce a la otra.
+- La bitácora guarda **copia de los nombres** (proyecto, paso, unidad) como estaban: renombrar después no reescribe la historia. Tabla solo-insert (sin update ni delete para el rol de la api).
