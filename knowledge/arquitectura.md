@@ -113,3 +113,9 @@
 - Si al crear un hogar o una persona otro módulo debe sembrar lo suyo (bolsas, catálogos), el módulo dueño define un **puerto de oyentes** (`HouseholdListener.householdCreated/personAdded`) y lo llama dentro de su transacción; el otro módulo lo implementa y la composición lo conecta. El dueño no conoce a nadie; si un oyente falla, no queda nada a medias.
 - La siembra debe ser **idempotente** y correr también al entrar al módulo (`ensure`): así los registros creados antes de que existiera el módulo se completan solos, sin migración de datos.
 - Códigos de error: son un espacio **global** en la web (un solo catálogo i18n). Antes de crear un código, buscarlo: si otro módulo ya lo usa, reutilizar su texto, no cambiarlo (rompe las pruebas del otro módulo).
+
+## Jobs que recorren todos los hogares (con RLS)
+- El job no es un miembro: abre la transacción de cada hogar directo (`inHousehold`) y obtiene la lista de hogares por una función `SECURITY DEFINER` que solo devuelve ids (nunca desactivar RLS).
+- Idempotente por diseño: una tabla solo-insert con llave por evento (p. ej. aviso por cargo) decide qué falta; así puede correr cada hora dentro de la api y también desde un cron sin repetir envíos.
+- Decidir y registrar dentro de la transacción; enviar después, por la puerta de salida (`OutboundGate`), que bloquea en `dev`.
+- Para avisos, considerar **cada** evento que entra en ventana, no solo "el próximo": si el anterior sigue pendiente, el nuevo también debe avisarse.
