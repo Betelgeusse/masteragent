@@ -76,3 +76,11 @@
 - Si algo se sobrescribe (la fecha de una ocurrencia al moverla), el historial no puede reconstruirlo después: hay que guardar cada cambio en una tabla que solo agrega (permiso `insert`/`select`, sin `update`/`delete`) desde el día en que se decide mostrarlo. Probarlo en integración intentando `update` y `delete` dentro de una transacción del hogar (esperar 42501).
 - El historial es la unión de eventos de varias tablas; la paginación por cursor necesita un desempate que distinga el origen (`p:<persona>` / `m:<movida>`) además de la fecha y el id, o dos eventos del mismo instante se saltan o se repiten.
 - La búsqueda sin acentos: la misma función de plegado en Postgres (`translate` + `lower`) y en memoria (NFD), para que el repositorio de prueba y el real respondan igual.
+
+## Sin conexión: idempotencia y outbox
+- "No se duplica" es una prueba débil si la acción ya es idempotente por sí sola (repetir un estatus). Buscar la acción que **crea** algo (p. ej. "hecha" que agenda la siguiente) y probar ahí la respuesta perdida: Playwright `route.fetch()` + `route.abort()` y afirmar la cabecera de repetición y el conteo en la base.
+- La clave se **aparta al llegar** (`insert … on conflict do nothing`), por usuario y con huella del cuerpo; guardar solo al responder deja pasar dos pestañas a la vez. En curso → 409 con `Retry-After`; vencida (servidor caído) → se toma comparando `created_at`.
+- En la cola del cliente, registrar quién espera la respuesta **antes** de dejar la entrada lista: si no, otra vuelta la manda primero y el que espera recibe "en cola" aunque ya salió. Toda entrada nace retenida y la acción la libera.
+- Un bucle "vuelve a pasar si te avisaron" debe soltar su bandera de "corriendo" en el mismo paso síncrono que su última revisión (`finally` dentro de la función async), no en un `.finally()` encadenado: ese microtask de hueco pierde avisos.
+- Tras un fallo sin red, la vuelta no debe reintentar en el acto (aunque haya llegado otro aviso): espera al timer o al evento `online`.
+- Un archivo generado que reescribe una herramienta (`pnpm-lock.yaml`) va en `.prettierignore`, o cada `pnpm add` rompe el check.
