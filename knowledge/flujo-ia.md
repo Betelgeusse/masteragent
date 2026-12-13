@@ -37,3 +37,8 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 ## Al mover carpetas (Nightingale, 2026-12-12)
 - `git mv` de un directorio arrastra también los archivos ignorados (config local con secretos, sesiones guardadas de E2E). Antes de `git add -A`, actualizar las rutas del `.gitignore` y revisar `git status` buscando `config`, `.env` y sesiones.
 - Una reestructura no termina en el código: también skills y sus scripts, CI, comentarios con rutas y el flujo de trabajo. Buscar las rutas viejas con grep en todo el repo y probar cada skill una vez.
+
+## Validar antes de hacer commit en cadena
+- No encadenar `pnpm check | grep …; git commit`: el `grep` se come el código de salida y el commit entra aunque falle. Correr el check, revisar el código de salida y solo entonces hacer commit.
+- Si una prueba falla de forma intermitente (un archivo distinto en cada corrida), no darla por buena ni reintentar a ciegas: buscar la causa (p. ej. arranques simultáneos de bases de prueba) y arreglarla; después correr varias veces seguidas.
+- En catálogos de textos compartidos (i18n de errores), nunca usar `update` en bloque: solo agregar claves nuevas y comparar contra `HEAD` para no pisar textos de otros módulos.
