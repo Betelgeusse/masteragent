@@ -125,3 +125,9 @@
 - Mejor: un `globalSetup` arranca **un** servidor por corrida y pasa su puerto por variable de entorno; cada archivo crea su propia base (`create database t_<azar>`) y la borra al terminar (`drop database … with (force)`). Roles de servidor (p. ej. el de la api) se crean una vez en el setup.
 - El helper sigue funcionando fuera del runner (p. ej. la pila de E2E): sin la variable, arranca su propio servidor.
 - En Nightingale la suite bajó de ~2 min a ~3 s y dejó de fallar.
+
+## Rendimiento: medir con datos grandes, perfilar y optimizar con prueba de equivalencia (Nightingale, 2026-12-13)
+- La prueba de carga vive en el repo (`pnpm perf`): base desechable, **dos instancias** de la api, semilla grande cargada por la misma api (más SQL directo solo para "historial del pasado") y p95 por endpoint con concurrencia. Comprueba de paso que no hay estado en memoria (sesión e idempotencia cruzando instancias).
+- Antes de optimizar, `node --cpu-prof` y sumar tiempo propio por función: en Nightingale lo caro no era SQL sino JavaScript (filtrar todo el historial por cada actividad, `formatToParts` por instante).
+- Cuando la lectura "trae todo y filtra en memoria", leer **por ventana** solo lo que puede afectar el resultado, y dejar el historial completo a los modos que de verdad lo usan. Toda optimización así lleva una prueba que compare la lectura nueva con la vieja (mismo repositorio, envuelto para leer todo) sobre casos borde: movidas, cerradas tarde, abiertas, sin fecha.
+- Un `WeakMap` con el arreglo como llave agrupa una vez sin cambiar firmas, si nadie muta el arreglo.
