@@ -108,3 +108,8 @@
 ## Historial que junta dos módulos
 - Cuando un historial mezcla una bitácora propia con el historial de otro módulo, paginar con **un cursor por fuente** (codificados juntos): pedir `limit+1` a cada una desde su cursor, mezclar por fecha, tomar `limit` y avanzar solo el cursor de la fuente cuyos eventos entraron. No repite ni salta, y ninguna fuente conoce a la otra.
 - La bitácora guarda **copia de los nombres** (proyecto, paso, unidad) como estaban: renombrar después no reescribe la historia. Tabla solo-insert (sin update ni delete para el rol de la api).
+
+## Sembrar datos de otro módulo al crear algo (oyentes)
+- Si al crear un hogar o una persona otro módulo debe sembrar lo suyo (bolsas, catálogos), el módulo dueño define un **puerto de oyentes** (`HouseholdListener.householdCreated/personAdded`) y lo llama dentro de su transacción; el otro módulo lo implementa y la composición lo conecta. El dueño no conoce a nadie; si un oyente falla, no queda nada a medias.
+- La siembra debe ser **idempotente** y correr también al entrar al módulo (`ensure`): así los registros creados antes de que existiera el módulo se completan solos, sin migración de datos.
+- Códigos de error: son un espacio **global** en la web (un solo catálogo i18n). Antes de crear un código, buscarlo: si otro módulo ya lo usa, reutilizar su texto, no cambiarlo (rompe las pruebas del otro módulo).
