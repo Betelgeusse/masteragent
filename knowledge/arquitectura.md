@@ -63,3 +63,9 @@
 - **Solo dos proyectos, `backend/` y `frontend/`, cada uno con su `package.json`, lockfile y `node_modules`.** Nada de paquetes compartidos (`packages/core`, `contracts`, `ui`, `config`) ni dependencias en la raíz. El autor lo pidió explícitamente al ver el monorepo con workspaces: no proponer esa estructura en proyectos nuevos.
 - El contrato cruza por un archivo (`openapi.json`), no por un paquete. Lo que antes vigilaban los `exports` de un paquete (entrar a un módulo solo por su API pública) lo vigila una regla de lint.
 
+
+## Vista que junta módulos y pruebas de rendimiento (Nightingale, 2026-12-12)
+- **Una vista que junta datos de varios módulos (calendario, buscador, panel de inicio) vive en su propio módulo, dueño de un puerto de lectura** que cada fuente implementa; la composición conecta las fuentes. Una regla de lint con lista de lo que ese módulo puede importar asegura que nunca dependa de una fuente.
+- **Una regla de lint de fronteras puede tener huecos silenciosos:** la de Nightingale no reconocía `import … from '../../activities'` (la carpeta del módulo) y dejaba pasar todo. Al agregar un caso inválido a sus pruebas, verificar que de verdad falla antes de confiar en él.
+- **Aplazar una optimización con una prueba de rendimiento que la vigile, en vez de solo anotarla.** La prueba (volumen realista + umbral) encontró 2.5 s contra 300 ms. Al medir por fases, la causa no era la consulta ni el cálculo, sino un `rows.map(r => parts.filter(p => p.id === r.id))` en el mapeo del repositorio, cuadrático. Con un `Map` bajó a 167 ms. Medir por fases antes de rediseñar.
+- Con volumen realista, la prueba también muestra límites de producto: 30 diarias en 6 semanas pasan del tope de 1,000 entradas.
