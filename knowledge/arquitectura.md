@@ -119,3 +119,9 @@
 - Idempotente por diseño: una tabla solo-insert con llave por evento (p. ej. aviso por cargo) decide qué falta; así puede correr cada hora dentro de la api y también desde un cron sin repetir envíos.
 - Decidir y registrar dentro de la transacción; enviar después, por la puerta de salida (`OutboundGate`), que bloquea en `dev`.
 - Para avisos, considerar **cada** evento que entra en ventana, no solo "el próximo": si el anterior sigue pendiente, el nuevo también debe avisarse.
+
+## Base de datos en pruebas de integración: una por corrida, una base por archivo (Nightingale, 2026-12-13)
+- Arrancar un Postgres (embebido o contenedor) **por archivo** de prueba, en paralelo, se cuelga o falla a veces (puertos, `initdb` compitiendo por CPU) y los reintentos se comen el tiempo del hook: pruebas inestables que bloquean cada commit.
+- Mejor: un `globalSetup` arranca **un** servidor por corrida y pasa su puerto por variable de entorno; cada archivo crea su propia base (`create database t_<azar>`) y la borra al terminar (`drop database … with (force)`). Roles de servidor (p. ej. el de la api) se crean una vez en el setup.
+- El helper sigue funcionando fuera del runner (p. ej. la pila de E2E): sin la variable, arranca su propio servidor.
+- En Nightingale la suite bajó de ~2 min a ~3 s y dejó de fallar.
