@@ -88,3 +88,10 @@
 - ngsw **no sirve sin red** si la huella de `index.html` no coincide con `ngsw.json`; `ng serve` (aun en producción) transforma el html. El E2E de abrir sin red va contra el build real servido por un servidor estático mínimo con proxy de `/api`.
 - Copia de lecturas para abrir sin red: guardar el dueño (id de usuario) fuera de IndexedDB (`localStorage`) para saber qué base abrir antes de pedir `/me`; limpiarlo al entrar con otra cuenta para no guardar lecturas en la base ajena. Aplicar la cola pendiente **encima** de la copia al leerla: la pantalla se ve como quedará sin tocar la copia.
 - En Playwright, `context.setOffline(true)` justo después de `goto` puede cortar la carga del chunk diferido de la ruta: esperar algo de la pantalla antes de cortar la red.
+
+## Fusión por campo (cambios simultáneos u offline)
+- Mandar por campo `{ from, to }` en vez de `version`: el servidor detecta el choque comparando `from` con el valor actual, aplica `to` (gana el último) y guarda **a quién le reemplazó el valor**; esa persona ve "Cambiado por". Una fila por campo que se reescribe basta (no un registro por cambio).
+- Listas como "responsables" no se pisan: se fusionan como conjunto con las altas y bajas de cada cambio.
+- Lo estructural (regla de repetición, pausa, borrar) sigue con `version` y 409: no hay un "valor de campo" que fusionar.
+- El evento `online` del navegador llega antes de que la red esté lista: tras él, programar otra vuelta corta (segundos) además del intento inmediato, o el primer fallo dispara la espera larga.
+
