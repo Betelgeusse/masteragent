@@ -47,3 +47,7 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 - Tras un formateador (Prettier), los reemplazos exactos de texto multilínea fallan en silencio o a medias. Usar un reemplazo tolerante a espacios (regex con `\s+` entre tokens) que **falle en voz alta** si no encuentra el texto, y aplicar todos los cambios de un archivo de una vez (si uno falla, no se escribe nada).
 - Archivos nuevos grandes: escribirlos con la herramienta de escritura, no con heredocs en la terminal (los chequeos de seguridad pueden bloquear un comando largo que no pueden leer con certeza).
 - Ante una prueba que espera un número distinto, primero recalcular a mano qué es lo correcto: a veces la que está mal es la expectativa (p. ej. el pago del mes actual ya baja el restante).
+
+## Antes de nombrar una clase CSS, buscarla (Nightingale, 2026-12-13)
+- Una clase nueva con nombre genérico (`.transfer`, `.split`) puede existir ya para otra pantalla y heredar su layout sin aviso (en Nightingale, `.transfer` era flex y desacomodó la tarjeta). Antes de crearla: `grep -n "\.nombre\b"` en los CSS; si existe, reusarla a propósito o prefijar (`.split-transfer`).
+- Revisar en captura de celular y escritorio antes del commit: estos choques no los ven las pruebas.
