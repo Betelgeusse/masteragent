@@ -71,3 +71,8 @@
 - Con volumen realista, la prueba también muestra límites de producto: 30 diarias en 6 semanas pasan del tope de 1,000 entradas.
 - **Misma acción en dos pantallas (tablero y calendario): compartir solo las llamadas a la api** en un servicio. Cada pantalla conserva su vista inmediata y su Deshacer, porque sus listas son distintas. Compartir también el estado de la pantalla acopla dos vistas que cambian por razones distintas.
 - **E2E: después de navegar, esperar una marca de la pantalla nueva antes de escribir.** Si la pantalla anterior tiene un campo con la misma etiqueta ("Correo" en login y en recuperar), `getByLabel` escribe en el viejo y la nueva carga vacía. Falla de forma intermitente según la carga de la máquina.
+
+## Historial que junta varias fuentes
+- Si algo se sobrescribe (la fecha de una ocurrencia al moverla), el historial no puede reconstruirlo después: hay que guardar cada cambio en una tabla que solo agrega (permiso `insert`/`select`, sin `update`/`delete`) desde el día en que se decide mostrarlo. Probarlo en integración intentando `update` y `delete` dentro de una transacción del hogar (esperar 42501).
+- El historial es la unión de eventos de varias tablas; la paginación por cursor necesita un desempate que distinga el origen (`p:<persona>` / `m:<movida>`) además de la fecha y el id, o dos eventos del mismo instante se saltan o se repiten.
+- La búsqueda sin acentos: la misma función de plegado en Postgres (`translate` + `lower`) y en memoria (NFD), para que el repositorio de prueba y el real respondan igual.
