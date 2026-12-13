@@ -51,3 +51,8 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 ## Antes de nombrar una clase CSS, buscarla (Nightingale, 2026-12-13)
 - Una clase nueva con nombre genérico (`.transfer`, `.split`) puede existir ya para otra pantalla y heredar su layout sin aviso (en Nightingale, `.transfer` era flex y desacomodó la tarjeta). Antes de crearla: `grep -n "\.nombre\b"` en los CSS; si existe, reusarla a propósito o prefijar (`.split-transfer`).
 - Revisar en captura de celular y escritorio antes del commit: estos choques no los ven las pruebas.
+
+## Accesibilidad e i18n como chequeos, no como auditoría (Nightingale, 2026-12-13)
+- Un barrido de axe con la lista de **todas** las pantallas (claro/oscuro × escritorio/celular) cuesta ~25 s y atrapa regresiones que las pruebas por flujo no visitan. Una pantalla nueva se agrega a la lista.
+- "Ningún texto fuera de i18n" se vuelve un script en el `check`: busca texto y `aria-label`/`placeholder`/`title`/`alt` literales en plantillas y claves usadas que no existen en el catálogo. Para que no dé falsos positivos: parsear etiquetas respetando comillas (un `>` dentro de un atributo) y quitar los bloques de control con paréntesis balanceados (condiciones de varias líneas). Probarlo con un archivo trampa antes de confiar en un "0 problemas".
+- Los textos que arma TypeScript se escapan del script: buscar literales con acentos.
