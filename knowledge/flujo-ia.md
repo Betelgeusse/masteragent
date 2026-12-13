@@ -42,3 +42,8 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 - No encadenar `pnpm check | grep …; git commit`: el `grep` se come el código de salida y el commit entra aunque falle. Correr el check, revisar el código de salida y solo entonces hacer commit.
 - Si una prueba falla de forma intermitente (un archivo distinto en cada corrida), no darla por buena ni reintentar a ciegas: buscar la causa (p. ej. arranques simultáneos de bases de prueba) y arreglarla; después correr varias veces seguidas.
 - En catálogos de textos compartidos (i18n de errores), nunca usar `update` en bloque: solo agregar claves nuevas y comparar contra `HEAD` para no pisar textos de otros módulos.
+
+## Editar código ya formateado (Nightingale, 2026-12-13)
+- Tras un formateador (Prettier), los reemplazos exactos de texto multilínea fallan en silencio o a medias. Usar un reemplazo tolerante a espacios (regex con `\s+` entre tokens) que **falle en voz alta** si no encuentra el texto, y aplicar todos los cambios de un archivo de una vez (si uno falla, no se escribe nada).
+- Archivos nuevos grandes: escribirlos con la herramienta de escritura, no con heredocs en la terminal (los chequeos de seguridad pueden bloquear un comando largo que no pueden leer con certeza).
+- Ante una prueba que espera un número distinto, primero recalcular a mano qué es lo correcto: a veces la que está mal es la expectativa (p. ej. el pago del mes actual ya baja el restante).
