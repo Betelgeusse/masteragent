@@ -95,3 +95,7 @@
 - Lo estructural (regla de repetición, pausa, borrar) sigue con `version` y 409: no hay un "valor de campo" que fusionar.
 - El evento `online` del navegador llega antes de que la red esté lista: tras él, programar otra vuelta corta (segundos) además del intento inmediato, o el primer fallo dispara la espera larga.
 
+## Llamar a otro módulo en la misma transacción
+- Cuando un cambio de un módulo crea algo de otro (tareas de proyecto = actividades), hacerlo en **una** transacción: la puerta del hogar ofrece `within(tx)` para que el caso de uso del otro módulo reutilice la transacción abierta (revisando otra vez que sea el mismo hogar y la membresía).
+- El que llama define un puerto con lo mínimo (crear, leer estatus, borrar) y un adaptador sobre los casos de uso **públicos** del otro; su dominio no lo importa y sus pruebas unitarias usan un fake. La prueba de integración verifica que un error del otro módulo no deja nada a medias.
+
