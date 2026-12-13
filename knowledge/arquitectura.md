@@ -84,3 +84,7 @@
 - Un bucle "vuelve a pasar si te avisaron" debe soltar su bandera de "corriendo" en el mismo paso síncrono que su última revisión (`finally` dentro de la función async), no en un `.finally()` encadenado: ese microtask de hueco pierde avisos.
 - Tras un fallo sin red, la vuelta no debe reintentar en el acto (aunque haya llegado otro aviso): espera al timer o al evento `online`.
 - Un archivo generado que reescribe una herramienta (`pnpm-lock.yaml`) va en `.prettierignore`, o cada `pnpm add` rompe el check.
+- **Service worker de Angular (ngsw) y la api:** sin `dataGroups`, ngsw igual intercepta las llamadas y sin red contesta **504** en vez de fallar: el cliente cree que hubo respuesta. Mandar la cabecera `ngsw-bypass` en las llamadas a la api (y tratar 502–504 como "sin red").
+- ngsw **no sirve sin red** si la huella de `index.html` no coincide con `ngsw.json`; `ng serve` (aun en producción) transforma el html. El E2E de abrir sin red va contra el build real servido por un servidor estático mínimo con proxy de `/api`.
+- Copia de lecturas para abrir sin red: guardar el dueño (id de usuario) fuera de IndexedDB (`localStorage`) para saber qué base abrir antes de pedir `/me`; limpiarlo al entrar con otra cuenta para no guardar lecturas en la base ajena. Aplicar la cola pendiente **encima** de la copia al leerla: la pantalla se ve como quedará sin tocar la copia.
+- En Playwright, `context.setOffline(true)` justo después de `goto` puede cortar la carga del chunk diferido de la ruta: esperar algo de la pantalla antes de cortar la red.
