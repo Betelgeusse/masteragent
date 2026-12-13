@@ -56,3 +56,6 @@ Origen: `nightingale/docs/09-flujo-ia.md`.
 - Un barrido de axe con la lista de **todas** las pantallas (claro/oscuro × escritorio/celular) cuesta ~25 s y atrapa regresiones que las pruebas por flujo no visitan. Una pantalla nueva se agrega a la lista.
 - "Ningún texto fuera de i18n" se vuelve un script en el `check`: busca texto y `aria-label`/`placeholder`/`title`/`alt` literales en plantillas y claves usadas que no existen en el catálogo. Para que no dé falsos positivos: parsear etiquetas respetando comillas (un `>` dentro de un atributo) y quitar los bloques de control con paréntesis balanceados (condiciones de varias líneas). Probarlo con un archivo trampa antes de confiar en un "0 problemas".
 - Los textos que arma TypeScript se escapan del script: buscar literales con acentos.
+
+## Angular: `tsc` no revisa las plantillas (Nightingale, 2026-12-13)
+- Al ampliar una unión discriminada (p. ej. un nuevo `kind` en el estado de edición), `tsc --noEmit` pasa pero `ng build` falla en una rama `@else` de la plantilla que asumía los tipos anteriores. Después de tocar tipos usados en plantillas, correr `ng build` (o el `pnpm check` completo) antes del E2E: el servidor de E2E solo muestra "timed out" si el build falla.
