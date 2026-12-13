@@ -131,3 +131,7 @@
 - Antes de optimizar, `node --cpu-prof` y sumar tiempo propio por función: en Nightingale lo caro no era SQL sino JavaScript (filtrar todo el historial por cada actividad, `formatToParts` por instante).
 - Cuando la lectura "trae todo y filtra en memoria", leer **por ventana** solo lo que puede afectar el resultado, y dejar el historial completo a los modos que de verdad lo usan. Toda optimización así lleva una prueba que compare la lectura nueva con la vieja (mismo repositorio, envuelto para leer todo) sobre casos borde: movidas, cerradas tarde, abiertas, sin fecha.
 - Un `WeakMap` con el arreglo como llave agrupa una vez sin cambiar firmas, si nadie muta el arreglo.
+
+## Seguridad: auditar el catálogo de Postgres como prueba (Nightingale, 2026-12-13)
+- Las reglas de RLS se prueban sobre `pg_class`/`pg_policy`/`role_table_grants` después de migrar, no solo con "intentar leer otro hogar": toda tabla con hogar tiene RLS y política por la variable de sesión (también `with check`), las globales están en una lista explícita, el rol de la api no tiene `delete`/`truncate`, no es dueño ni `bypassrls`, y las funciones `security definer` fijan `search_path` y no las ejecuta `public`. Así una migración nueva que lo olvide falla en el check.
+- `pnpm audit` separa `--prod` (lo que se despliega) de herramientas. Para vulnerabilidades de herramientas sin parche en la versión mayor actual: `overrides` en `pnpm-workspace.yaml` (pnpm ≥ 10 ya no lee `pnpm.overrides` de `package.json`), verificar build, pruebas y CLI, y anotar cuándo quitarlos.
