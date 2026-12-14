@@ -109,3 +109,7 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       `PermitRootLogin no`: nadie entra directo como root (se entra como `master` y se usa `sudo`). `PasswordAuthentication no`: solo se entra con llave; los bots que prueban contraseñas no tienen nada que adivinar.
     - **Solo después de comprobar el paso 9**; si no, uno se queda fuera del servidor.
     - Revisar sintaxis antes de aplicar: `sudo sshd -t` (sin salida = bien). Ver la configuración efectiva: `sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'` → ambos en `no`.
+    - **¿Y si se pierde la llave?** Se pierde el acceso *por SSH*, no el servidor:
+      - La **consola web del proveedor** (VNC/Console/Recovery en el panel) es como un teclado conectado al servidor; no pasa por SSH, así que **la contraseña de `master` sí funciona ahí**. Desde ella se agrega una llave nueva a `authorized_keys`. Por eso esa contraseña se guarda aunque ya no se use para SSH.
+      - Si también se olvidó la contraseña: modo rescate o reinicio de contraseña desde el panel del proveedor.
+      - Prevenir: autorizar una segunda llave desde otro equipo, respaldar la privada (gestor de contraseñas o USB cifrado, con passphrase) y guardar la contraseña de `master`.
