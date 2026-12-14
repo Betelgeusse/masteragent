@@ -41,6 +41,18 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    ```
    - `-t ed25519`: tipo de llave moderno, corto y seguro (preferible a RSA).
    - `-C "My PC"`: solo es un comentario/etiqueta para reconocer de qué equipo es la llave en el servidor. No afecta la seguridad.
-   - Pregunta dónde guardarla: Enter acepta la ruta por defecto (`~/.ssh/id_ed25519`). Si ya existe una llave ahí, **no sobrescribir**: elegir otro nombre.
+   - Pregunta dónde guardarla: Enter acepta la ruta por defecto (`~/.ssh/id_ed25519`).
+   - **Si ya existe una llave ahí (p. ej. la de GitHub): responder `n` a `Overwrite (y/n)?`.** Sobrescribirla rompe el acceso a GitHub. Mejor crear una llave aparte por servidor:
+     ```bash
+     ssh-keygen -t ed25519 -C "My PC" -f ~/.ssh/id_ed25519_servidor
+     ```
+     Y en la PC, en `~/.ssh/config`, para entrar con `ssh miservidor` sin indicar la llave:
+     ```
+     Host miservidor
+         HostName <IP-del-servidor>
+         User master
+         IdentityFile ~/.ssh/id_ed25519_servidor
+     ```
+     (Reusar la llave existente también es válido, porque la pública puede ir en varios sitios. Separarlas permite revocar una sin afectar la otra.)
    - Pregunta una *passphrase*: opcional, pero protege la llave si alguien obtiene el archivo.
    - Genera dos archivos: `id_ed25519` (**privada**, nunca sale de la computadora) e `id_ed25519.pub` (**pública**, es la que se copia al servidor).
