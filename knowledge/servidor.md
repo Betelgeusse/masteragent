@@ -159,6 +159,17 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - El 443 es el tráfico HTTPS (cifrado), por donde va el sitio real. Alternativa a las dos reglas: con Nginx instalado, `sudo ufw allow 'Nginx Full'` abre ambos.
     - Abrir solo lo que se usa: cada puerto abierto es superficie de ataque. Bases de datos (5432, 3306, 6379…) **no** se abren al público; se accede por túnel SSH o red privada.
 
+15. **Activar el firewall**
+    ```bash
+    sudo ufw enable
+    ```
+    - Avisa `Command may disrupt existing ssh connections. Proceed with operation (y|n)?` → `y` (seguro porque OpenSSH ya está permitido, paso 13). Responde `Firewall is active and enabled on system startup`: queda activo también tras reiniciar.
+    - Política por defecto: **bloquea todo lo entrante** salvo las reglas permitidas; deja salir todo lo saliente.
+    - Verificar con `sudo ufw status`: `Status: active` y `OpenSSH`, `80/tcp`, `443/tcp` en `ALLOW`, cada uno también con `(v6)`.
+    - Comprobar desde la PC, en terminal nueva y sin cerrar la sesión abierta, que `ssh master@<IP>` sigue entrando.
+    - Gestión posterior: `sudo ufw status numbered` lista reglas con número; `sudo ufw delete <n>` borra una; `sudo ufw disable` apaga el firewall (emergencia).
+    - **Ojo en VPS:** algunos proveedores tienen además un firewall en su panel (Cloud Firewall / Security Group). Si un puerto permitido en ufw no responde desde fuera, revisar también ese.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
