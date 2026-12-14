@@ -216,6 +216,12 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'   # ambos no
       ```
 
+18. **Snapshot del servidor ya configurado (desde el panel del proveedor)**
+    - Momento ideal: justo después de dejar la base lista (pasos 1–17). Si algo se rompe después, se restaura a este punto o se crean servidores nuevos a partir de él.
+    - **Costo:** en la mayoría de proveedores (DigitalOcean, Hetzner, Vultr…) se cobra por GB almacenado al mes, según los **datos usados**, no el tamaño del disco: un disco de 50 GB con 3 GB ocupados genera un snapshot de unos 3 GB (a veces menos, por compresión). Verificar el precio y el criterio exacto en el proveedor: varía, y algunos usan snapshots incrementales o tarifas planas para backups automáticos.
+    - Snapshot ≠ backup automático: el snapshot es manual y puntual; los backups automáticos (si el proveedor los ofrece) se cobran aparte, a menudo como % del precio del servidor.
+    - Para un snapshot más consistente, apagar el servidor antes (`sudo poweroff`), sobre todo si hay bases de datos escribiendo.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
