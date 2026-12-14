@@ -113,3 +113,14 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       - La **consola web del proveedor** (VNC/Console/Recovery en el panel) es como un teclado conectado al servidor; no pasa por SSH, así que **la contraseña de `master` sí funciona ahí**. Desde ella se agrega una llave nueva a `authorized_keys`. Por eso esa contraseña se guarda aunque ya no se use para SSH.
       - Si también se olvidó la contraseña: modo rescate o reinicio de contraseña desde el panel del proveedor.
       - Prevenir: autorizar una segunda llave desde otro equipo, respaldar la privada (gestor de contraseñas o USB cifrado, con passphrase) y guardar la contraseña de `master`.
+
+11. **Aplicar los cambios de SSH**
+    ```bash
+    sudo sshd -t                  # primero: sin salida = sintaxis correcta
+    sudo systemctl restart ssh
+    ```
+    - En Debian/Ubuntu el servicio se llama `ssh`; en Fedora/RHEL, `sshd`.
+    - Reiniciar no corta la sesión ya abierta: **mantenerla abierta** hasta comprobar, desde la PC en una terminal nueva:
+      - `ssh master@<IP>` → entra con llave.
+      - `ssh root@<IP>` → `Permission denied`.
+    - Si algo falla, corregir desde la sesión abierta (o la consola web del proveedor) y reiniciar de nuevo.
