@@ -143,6 +143,8 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       ServerAliveInterval 60
       ServerAliveCountMax 3
   ```
-  Envía un latido cada 60 s; si fallan 3, cierra limpio en lugar de colgarse.
+  - `ServerAliveInterval 60`: si no hubo tráfico en 60 s, la PC manda un mensaje mínimo por el canal cifrado y espera respuesta. Ese tráfico evita que los routers den la conexión por muerta.
+  - `ServerAliveCountMax 3`: si 3 mensajes seguidos quedan sin respuesta, cierra la conexión (60 × 3 ≈ 3 min). Así no queda una terminal colgada para siempre.
+  - `Host *` va sin sangría; la sangría de las opciones es estética. Bloques específicos (`Host miservidor`) van **antes** de `Host *`, porque gana el primer valor encontrado.
   - Salir de una sesión ya congelada: Enter, luego `~.`.
   - Para trabajos largos, `tmux` en el servidor: sobreviven a la desconexión y se recuperan con `tmux attach`.
