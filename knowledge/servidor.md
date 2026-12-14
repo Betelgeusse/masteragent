@@ -280,6 +280,16 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - Comprobar: `https://<subdominio>` con candado, y `http://` redirige a `https://`.
     - Si falla la validación: el registro A no apunta aún al servidor, el 80 está cerrado (ufw o firewall del proveedor) o hay un AAAA que apunta a otro lado.
 
+23. **Docker: usarlo sin `sudo`**
+    ```bash
+    sudo usermod -aG docker master
+    exit                                # y volver a entrar por SSH
+    docker ps                           # tabla (aunque vacía), sin permission denied
+    ```
+    - Igual que con `sudo` (paso 3): el grupo nuevo **solo aplica en una sesión nueva**. Si `docker ps` sigue con `permission denied` justo después del `usermod`, no falló: falta salir y entrar. `id` debe listar `docker`. Atajo sin salir: `newgrp docker` (solo en esa terminal).
+    - Ojo: el grupo `docker` equivale a root (un contenedor puede montar `/`). Solo para el usuario administrador.
+    - Docker publica puertos saltándose `ufw`: publicar servicios internos solo en `127.0.0.1` (`'127.0.0.1:3000:3000'`), nunca `'3000:3000'`.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
