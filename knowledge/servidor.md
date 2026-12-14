@@ -76,3 +76,13 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    - Pegar lo que devolvió el `cat` del paso 6 en la PC: la línea **completa** de la `.pub` (`ssh-ed25519 AAAA... etiqueta`), en una sola línea. En la terminal se pega con `Ctrl+Shift+V` o clic derecho.
    - Guardar: `Ctrl+O`, Enter. Salir: `Ctrl+X`.
    - Una llave por línea; para autorizar otra PC, se agrega otra línea.
+
+8. **Ajustar permisos de la carpeta y la llave**
+   ```bash
+   chmod 700 ~/.ssh
+   chmod 600 ~/.ssh/authorized_keys
+   ```
+   - `700`: solo el dueño (`master`) puede entrar a la carpeta. `600`: solo el dueño puede leer/escribir el archivo.
+   - **No es opcional:** si otros usuarios pueden leer o escribir estos archivos, SSH ignora la llave en silencio y vuelve a pedir contraseña (o rechaza la conexión).
+   - Verificar con `ls -la ~/.ssh` → `drwx------` en la carpeta y `-rw-------` en `authorized_keys`, ambos con dueño `master`.
+   - Si se crearon como root, corregir el dueño: `sudo chown -R master:master /home/master/.ssh`.
