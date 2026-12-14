@@ -101,3 +101,11 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     ```
     - Mejor que editar `/etc/ssh/sshd_config` directamente: las actualizaciones del sistema no lo pisan y queda claro qué se cambió.
     - **Por qué `00-`:** en `sshd` gana el **primer** valor que se lee de cada opción, y los archivos de `sshd_config.d/` se leen en orden alfabético. Con `00-` se leen antes que otros como `50-cloud-init.conf`, que en muchos VPS trae `PasswordAuthentication yes` y anularía el bloqueo.
+    - Contenido:
+      ```
+      PermitRootLogin no
+      PasswordAuthentication no
+      ```
+      `PermitRootLogin no`: nadie entra directo como root (se entra como `master` y se usa `sudo`). `PasswordAuthentication no`: solo se entra con llave; los bots que prueban contraseñas no tienen nada que adivinar.
+    - **Solo después de comprobar el paso 9**; si no, uno se queda fuera del servidor.
+    - Revisar sintaxis antes de aplicar: `sudo sshd -t` (sin salida = bien). Ver la configuración efectiva: `sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'` → ambos en `no`.
