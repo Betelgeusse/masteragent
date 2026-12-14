@@ -142,6 +142,14 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - En un servidor nuevo suele decir `Status: inactive`: no filtra nada.
     - Activo, lista las reglas (p. ej. `OpenSSH ALLOW Anywhere`). `sudo ufw status verbose` muestra además las políticas por defecto.
 
+13. **Permitir SSH en el firewall — antes de activarlo**
+    ```bash
+    sudo ufw allow OpenSSH
+    ```
+    - Responde `Rules updated` y `Rules updated (v6)` (IPv4 e IPv6). Con el firewall inactivo, la regla queda guardada y entra en vigor al activarlo.
+    - `OpenSSH` es un perfil de aplicación (puerto 22/tcp); `sudo ufw app list` muestra los disponibles. Si SSH se movió a otro puerto, permitir ese puerto: `sudo ufw allow 2222/tcp`.
+    - **El orden es crítico:** activar ufw sin esta regla corta la conexión SSH y solo queda la consola web del proveedor.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
