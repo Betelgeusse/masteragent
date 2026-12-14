@@ -86,3 +86,11 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    - **No es opcional:** si otros usuarios pueden leer o escribir estos archivos, SSH ignora la llave en silencio y vuelve a pedir contraseña (o rechaza la conexión).
    - Verificar con `ls -la ~/.ssh` → `drwx------` en la carpeta y `-rw-------` en `authorized_keys`, ambos con dueño `master`.
    - Si se crearon como root, corregir el dueño: `sudo chown -R master:master /home/master/.ssh`.
+
+9. **Probar el acceso con llave (desde la PC)**
+   ```bash
+   ssh master@<IP-del-servidor>
+   ```
+   - Debe entrar **sin pedir la contraseña de `master`**. Si la llave tiene passphrase, pedirá esa (es local, no la del servidor).
+   - Probarlo en una terminal nueva **sin cerrar la sesión abierta en el servidor**, para poder corregir si algo falla.
+   - Si sigue pidiendo contraseña: `ssh -v master@<IP>` muestra qué llaves ofrece y por qué se rechazan. Causas típicas: permisos del paso 8, dueño root en `~/.ssh`, la línea pegada partida o incompleta, o se pegó la llave en `/root/.ssh` en lugar de `/home/master/.ssh`.
