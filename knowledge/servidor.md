@@ -269,6 +269,17 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - `server_name` debe coincidir con el subdominio: certbot lo busca ahí para instalar el certificado.
     - La página de prueba no estorba al primer deploy real: el deploy crea `releases/<fecha-sha>`, mueve `current` a esa carpeta (cambio atómico, sin tocar la config de nginx) y conserva solo las últimas versiones; `inicial` se borra con esa limpieza o a mano (`rm -r .../releases/inicial`).
 
+22. **HTTPS con certbot (Let's Encrypt)**
+    ```bash
+    sudo apt install certbot python3-certbot-nginx -y
+    sudo certbot --nginx -d <subdominio>
+    ```
+    - Pide un correo (avisos de vencimiento), aceptar términos (`Y`) y si compartir el correo con la EFF (opcional).
+    - Valida el dominio por el puerto 80, obtiene el certificado y **edita solo el sitio** de nginx: agrega `listen 443 ssl`, las rutas del certificado y la redirección de http → https (líneas marcadas `# managed by Certbot`).
+    - Renovación automática con un timer de systemd (certificados de 90 días, renueva a los ~60). Probarla: `sudo certbot renew --dry-run`. Ver certificados: `sudo certbot certificates`.
+    - Comprobar: `https://<subdominio>` con candado, y `http://` redirige a `https://`.
+    - Si falla la validación: el registro A no apunta aún al servidor, el 80 está cerrado (ufw o firewall del proveedor) o hay un AAAA que apunta a otro lado.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
