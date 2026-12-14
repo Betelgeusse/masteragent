@@ -145,6 +145,7 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
   ```
   - `ServerAliveInterval 60`: si no hubo tráfico en 60 s, la PC manda un mensaje mínimo por el canal cifrado y espera respuesta. Ese tráfico evita que los routers den la conexión por muerta.
   - `ServerAliveCountMax 3`: si 3 mensajes seguidos quedan sin respuesta, cierra la conexión (60 × 3 ≈ 3 min). Así no queda una terminal colgada para siempre.
+  - Ajustar la tolerancia con `ServerAliveCountMax`, no con el intervalo: para ~10 min de tolerancia a cortes, `60` y `10`. Un intervalo grande (p. ej. `600`) deja de evitar el congelamiento, porque muchos routers descartan conexiones inactivas en 5 min o menos.
   - `Host *` va sin sangría; la sangría de las opciones es estética. Bloques específicos (`Host miservidor`) van **antes** de `Host *`, porque gana el primer valor encontrado.
   - Salir de una sesión ya congelada: Enter, luego `~.`.
   - Para trabajos largos, `tmux` en el servidor: sobreviven a la desconexión y se recuperan con `tmux attach`.
