@@ -290,6 +290,12 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - Ojo: el grupo `docker` equivale a root (un contenedor puede montar `/`). Solo para el usuario administrador.
     - Docker publica puertos saltándose `ufw`: publicar servicios internos solo en `127.0.0.1` (`'127.0.0.1:3000:3000'`), nunca `'3000:3000'`.
 
+## Dominio y correo
+- Tener el dominio **no** da correo: da el control del DNS. El correo necesita un servicio aparte, y el registro **MX** dice quién recibe.
+- `MX @ → <el propio dominio>` (lo que dejan algunos proveedores por defecto) manda el correo a la IP del registro A, o sea al VPS, que no tiene servidor de correo: no llega nada.
+- Para que **una app envíe** correos (códigos, avisos) no hace falta buzón: un servicio transaccional (Brevo, Resend, etc.) verifica el dominio con registros TXT (SPF, DKIM) y da credenciales SMTP. Mejor entrega que un buzón común.
+- Para **recibir** (buzón humano) se contrata correo (el del proveedor del dominio, Zoho, Google, etc.) y se cambia el MX a lo que indique.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
