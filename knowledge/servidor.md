@@ -56,3 +56,15 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
      (Reusar la llave existente también es válido, porque la pública puede ir en varios sitios. Separarlas permite revocar una sin afectar la otra.)
    - Pregunta una *passphrase*: opcional, pero protege la llave si alguien obtiene el archivo.
    - Genera dos archivos: `id_ed25519` (**privada**, nunca sale de la computadora) e `id_ed25519.pub` (**pública**, es la que se copia al servidor).
+
+6. **Preparar el servidor para recibir la llave**
+   - En la PC, ver la llave pública a copiar (aquí se reusó la existente):
+     ```bash
+     cat ~/.ssh/id_ed25519.pub     # NUNCA el archivo sin .pub
+     ```
+     `ls ~/.ssh` lista las llaves disponibles; `ssh-keygen -lf ~/.ssh/id_ed25519.pub` da la huella para compararla con la de GitHub.
+   - En el servidor, **como `master`** (no como root, o la carpeta queda en `/root`):
+     ```bash
+     mkdir -p ~/.ssh
+     ```
+     `-p` no da error si la carpeta ya existe.
