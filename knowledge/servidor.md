@@ -68,3 +68,11 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
      mkdir -p ~/.ssh
      ```
      `-p` no da error si la carpeta ya existe.
+
+7. **Autorizar la llave en el servidor**
+   ```bash
+   nano ~/.ssh/authorized_keys
+   ```
+   - Pegar la línea **completa** de la `.pub` (`ssh-ed25519 AAAA... etiqueta`), en una sola línea. En la terminal se pega con `Ctrl+Shift+V` o clic derecho.
+   - Guardar: `Ctrl+O`, Enter. Salir: `Ctrl+X`.
+   - Una llave por línea; para autorizar otra PC, se agrega otra línea.
