@@ -94,3 +94,10 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    - Debe entrar **sin pedir la contraseña de `master`**. Si la llave tiene passphrase, pedirá esa (es local, no la del servidor).
    - Probarlo en una terminal nueva **sin cerrar la sesión abierta en el servidor**, para poder corregir si algo falla.
    - Si sigue pidiendo contraseña: `ssh -v master@<IP>` muestra qué llaves ofrece y por qué se rechazan. Causas típicas: permisos del paso 8, dueño root en `~/.ssh`, la línea pegada partida o incompleta, o se pegó la llave en `/root/.ssh` en lugar de `/home/master/.ssh`.
+
+10. **Endurecer SSH con un archivo propio (drop-in)**
+    ```bash
+    sudo nano /etc/ssh/sshd_config.d/00-lockdown.conf
+    ```
+    - Mejor que editar `/etc/ssh/sshd_config` directamente: las actualizaciones del sistema no lo pisan y queda claro qué se cambió.
+    - **Por qué `00-`:** en `sshd` gana el **primer** valor que se lee de cada opción, y los archivos de `sshd_config.d/` se leen en orden alfabético. Con `00-` se leen antes que otros como `50-cloud-init.conf`, que en muchos VPS trae `PasswordAuthentication yes` y anularía el bloqueo.
