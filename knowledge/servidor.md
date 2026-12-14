@@ -135,6 +135,13 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       - `ssh root@<IP>` → `Permission denied`.
     - Si algo falla, corregir desde la sesión abierta (o la consola web del proveedor) y reiniciar de nuevo.
 
+12. **Firewall (ufw): ver el estado**
+    ```bash
+    sudo ufw status
+    ```
+    - En un servidor nuevo suele decir `Status: inactive`: no filtra nada.
+    - Activo, lista las reglas (p. ej. `OpenSSH ALLOW Anywhere`). `sudo ufw status verbose` muestra además las políticas por defecto.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
