@@ -153,9 +153,10 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
 14. **Abrir los puertos web (si el servidor sirve páginas o APIs)**
     ```bash
     sudo ufw allow 80/tcp       # HTTP
+    sudo ufw allow 443/tcp      # HTTPS
     ```
     - El 80 hace falta aunque el sitio vaya por HTTPS: redirige `http://` a `https://` y lo usa Let's Encrypt para emitir y renovar certificados.
-    - Para HTTPS se abre también `443/tcp`. Alternativa: con Nginx instalado, `sudo ufw allow 'Nginx Full'` abre ambos.
+    - El 443 es el tráfico HTTPS (cifrado), por donde va el sitio real. Alternativa a las dos reglas: con Nginx instalado, `sudo ufw allow 'Nginx Full'` abre ambos.
     - Abrir solo lo que se usa: cada puerto abierto es superficie de ataque. Bases de datos (5432, 3306, 6379…) **no** se abren al público; se accede por túnel SSH o red privada.
 
 ## Problemas comunes
