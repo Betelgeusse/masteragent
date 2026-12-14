@@ -116,6 +116,7 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       - **Gestor de contraseñas:** buen lugar para respaldar la privada (cifrado, sincronizado). 1Password, Bitwarden y KeePassXC pueden además actuar como *agente SSH*: la llave no queda como archivo en disco y cada uso se autoriza desde el gestor. Requisitos: contraseña maestra fuerte + 2FA, y passphrase en la llave.
         - Ver la privada: `cat ~/.ssh/id_ed25519` (sin `.pub`). Guardar **completa**, de `-----BEGIN OPENSSH PRIVATE KEY-----` a `-----END OPENSSH PRIVATE KEY-----` inclusive. Mejor importar el archivo (Bitwarden/1Password tienen tipo "SSH key") que pasar por el portapapeles; si se copió, limpiar el portapapeles después.
         - ¿Tiene passphrase? `ssh-keygen -y -f ~/.ssh/id_ed25519` la pide si la tiene. Ponerle una sin cambiar la llave: `ssh-keygen -p -f ~/.ssh/id_ed25519` (y guardar la passphrase en el gestor).
+        - **Qué guardar en la entrada del gestor:** privada + **passphrase** (sin ella el respaldo no sirve) + contraseña de `master` (para la consola web) + IP, usuario y proveedor. La pública es opcional: se regenera con `ssh-keygen -y -f ~/.ssh/id_ed25519 > ~/.ssh/id_ed25519.pub`, aunque guardarla no tiene riesgo y ahorra el paso.
       - Preferir **una llave por dispositivo** (una línea cada una en `authorized_keys`) en vez de copiar la misma privada a varios equipos: si se pierde uno, se borra su línea y los demás siguen funcionando.
 
 11. **Aplicar los cambios de SSH**
