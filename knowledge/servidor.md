@@ -165,7 +165,19 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     ```
     - Avisa `Command may disrupt existing ssh connections. Proceed with operation (y|n)?` → `y` (seguro porque OpenSSH ya está permitido, paso 13). Responde `Firewall is active and enabled on system startup`: queda activo también tras reiniciar.
     - Política por defecto: **bloquea todo lo entrante** salvo las reglas permitidas; deja salir todo lo saliente.
-    - Verificar con `sudo ufw status`: `Status: active` y `OpenSSH`, `80/tcp`, `443/tcp` en `ALLOW`, cada uno también con `(v6)`.
+    - Verificar con `sudo ufw status`. Salida esperada:
+      ```
+      Status: active
+
+      To                         Action      From
+      --                         ------      ----
+      OpenSSH                    ALLOW       Anywhere
+      80/tcp                     ALLOW       Anywhere
+      443/tcp                    ALLOW       Anywhere
+      OpenSSH (v6)               ALLOW       Anywhere (v6)
+      80/tcp (v6)                ALLOW       Anywhere (v6)
+      443/tcp (v6)               ALLOW       Anywhere (v6)
+      ```
     - Comprobar desde la PC, en terminal nueva y sin cerrar la sesión abierta, que `ssh master@<IP>` sigue entrando.
     - Gestión posterior: `sudo ufw status numbered` lista reglas con número; `sudo ufw delete <n>` borra una; `sudo ufw disable` apaga el firewall (emergencia).
     - **Ojo en VPS:** algunos proveedores tienen además un firewall en su panel (Cloud Firewall / Security Group). Si un puerto permitido en ufw no responde desde fuera, revisar también ese.
