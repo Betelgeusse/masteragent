@@ -1,5 +1,7 @@
 # Nightingale
 
+**Pasa a llamarse Heartingale** (2026-12-13; renombre en código pendiente). Producción: `life.heartingale.cloud` (ADR 0029).
+
 Asistente de hogar cliente-servidor (web/PWA + API), multi-hogar desde el día 1. Se define a partir de piezas de `/hogar` (app wedding).
 
 - **Ruta:** `../nightingale`
