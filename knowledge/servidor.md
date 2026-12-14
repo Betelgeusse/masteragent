@@ -236,6 +236,38 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - Queda habilitado al arrancar. Comprobar en el navegador `http://<subdominio>`: página "Welcome to nginx!" (80 ya abierto en ufw, paso 14).
     - Configuración por sitio: `/etc/nginx/sites-available/<sitio>` + enlace en `sites-enabled/`. Antes de recargar, siempre `sudo nginx -t`; aplicar con `sudo systemctl reload nginx` (no corta conexiones).
 
+21. **Crear el sitio del proyecto en nginx (todavía sin HTTPS)**
+    - Carpeta del proyecto, propiedad del usuario (así el deploy copia sin `sudo`), con versiones en `releases/` y un enlace `current` a la activa:
+      ```bash
+      sudo mkdir -p /srv/<proyecto>/web/releases/inicial
+      sudo chown -R master:master /srv/<proyecto>
+      echo '<h1><proyecto></h1>' > /srv/<proyecto>/web/releases/inicial/index.html
+      ln -sfn /srv/<proyecto>/web/releases/inicial /srv/<proyecto>/web/current
+      ```
+    - Sitio en `/etc/nginx/sites-available/<subdominio>` (para una SPA como Angular, `try_files` manda toda ruta desconocida a `index.html`):
+      ```nginx
+      server {
+          listen 80;
+          listen [::]:80;
+          server_name <subdominio>;
+
+          root /srv/<proyecto>/web/current;
+          index index.html;
+
+          location / {
+              try_files $uri $uri/ /index.html;
+          }
+      }
+      ```
+    - Activarlo y comprobar:
+      ```bash
+      sudo ln -s /etc/nginx/sites-available/<subdominio> /etc/nginx/sites-enabled/
+      sudo nginx -t                     # syntax is ok / test is successful
+      sudo systemctl reload nginx
+      ```
+      `http://<subdominio>` debe mostrar la página de prueba. "Not secure" es normal hasta el certificado (paso 22).
+    - `server_name` debe coincidir con el subdominio: certbot lo busca ahí para instalar el certificado.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
