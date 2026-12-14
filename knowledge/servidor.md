@@ -34,3 +34,13 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    - El `-` abre una sesión de login completa: carga el entorno de `master` (variables, `PATH`) y entra a su home (`/home/master`). Sin el guion se conserva el entorno de root.
    - Al ser sesión nueva, ya toma el grupo `sudo` del paso 3. Comprobar con `sudo whoami` → `root` (pide la contraseña de `master`).
    - `exit` regresa a root.
+
+5. **Generar una llave SSH — en la computadora propia, no en el servidor**
+   ```bash
+   ssh-keygen -t ed25519 -C "My PC"
+   ```
+   - `-t ed25519`: tipo de llave moderno, corto y seguro (preferible a RSA).
+   - `-C "My PC"`: solo es un comentario/etiqueta para reconocer de qué equipo es la llave en el servidor. No afecta la seguridad.
+   - Pregunta dónde guardarla: Enter acepta la ruta por defecto (`~/.ssh/id_ed25519`). Si ya existe una llave ahí, **no sobrescribir**: elegir otro nombre.
+   - Pregunta una *passphrase*: opcional, pero protege la llave si alguien obtiene el archivo.
+   - Genera dos archivos: `id_ed25519` (**privada**, nunca sale de la computadora) e `id_ed25519.pub` (**pública**, es la que se copia al servidor).
