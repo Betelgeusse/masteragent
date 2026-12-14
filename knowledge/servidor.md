@@ -150,6 +150,14 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - `OpenSSH` es un perfil de aplicación (puerto 22/tcp); `sudo ufw app list` muestra los disponibles. Si SSH se movió a otro puerto, permitir ese puerto: `sudo ufw allow 2222/tcp`.
     - **El orden es crítico:** activar ufw sin esta regla corta la conexión SSH y solo queda la consola web del proveedor.
 
+14. **Abrir los puertos web (si el servidor sirve páginas o APIs)**
+    ```bash
+    sudo ufw allow 80/tcp       # HTTP
+    ```
+    - El 80 hace falta aunque el sitio vaya por HTTPS: redirige `http://` a `https://` y lo usa Let's Encrypt para emitir y renovar certificados.
+    - Para HTTPS se abre también `443/tcp`. Alternativa: con Nginx instalado, `sudo ufw allow 'Nginx Full'` abre ambos.
+    - Abrir solo lo que se usa: cada puerto abierto es superficie de ataque. Bases de datos (5432, 3306, 6379…) **no** se abren al público; se accede por túnel SSH o red privada.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
