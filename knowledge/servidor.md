@@ -26,3 +26,11 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    - `-aG` = *append* al grupo: la `-a` es crítica. Sin ella (`-G` solo), se reemplazan todos los grupos del usuario por `sudo`.
    - **Verificar:** `id master` debe mostrar `(sudo)` en la lista de grupos, p. ej. `groups=1000(master),27(sudo)`. Funciona de inmediato, desde root.
    - Para que `master` *use* sudo, el cambio aplica en su siguiente sesión: salir y volver a entrar. Ahí `sudo whoami` debe responder `root`.
+
+4. **Cambiar al nuevo usuario**
+   ```bash
+   su - master
+   ```
+   - El `-` abre una sesión de login completa: carga el entorno de `master` (variables, `PATH`) y entra a su home (`/home/master`). Sin el guion se conserva el entorno de root.
+   - Al ser sesión nueva, ya toma el grupo `sudo` del paso 3. Comprobar con `sudo whoami` → `root` (pide la contraseña de `master`).
+   - `exit` regresa a root.
