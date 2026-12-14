@@ -267,6 +267,7 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       ```
       `http://<subdominio>` debe mostrar la página de prueba. "Not secure" es normal hasta el certificado (paso 22).
     - `server_name` debe coincidir con el subdominio: certbot lo busca ahí para instalar el certificado.
+    - La página de prueba no estorba al primer deploy real: el deploy crea `releases/<fecha-sha>`, mueve `current` a esa carpeta (cambio atómico, sin tocar la config de nginx) y conserva solo las últimas versiones; `inicial` se borra con esa limpieza o a mano (`rm -r .../releases/inicial`).
 
 ## Problemas comunes
 
