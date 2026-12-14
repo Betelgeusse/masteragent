@@ -182,6 +182,21 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - Gestión posterior: `sudo ufw status numbered` lista reglas con número; `sudo ufw delete <n>` borra una; `sudo ufw disable` apaga el firewall (emergencia).
     - **Ojo en VPS:** algunos proveedores tienen además un firewall en su panel (Cloud Firewall / Security Group). Si un puerto permitido en ufw no responde desde fuera, revisar también ese.
 
+16. **fail2ban: bloquear IPs que insisten**
+    ```bash
+    sudo apt install fail2ban -y
+    ```
+    - Lee los logs (intentos fallidos de SSH, etc.) y banea temporalmente las IPs que fallan demasiado, añadiendo reglas al firewall. Con SSH solo por llave no pueden adivinar nada, pero corta el ruido de bots y protege otros servicios que se agreguen.
+    - En Debian/Ubuntu viene con la *jail* `sshd` activada por defecto.
+    - Verificar:
+      ```bash
+      sudo systemctl status fail2ban        # active (running)
+      sudo fail2ban-client status sshd      # IPs fallidas y baneadas
+      ```
+    - Configuración propia en `/etc/fail2ban/jail.local` (o `jail.d/*.local`), **nunca** en `jail.conf`: las actualizaciones lo sobrescriben.
+    - **Debian 12+ sin rsyslog:** no existe `/var/log/auth.log` y fail2ban no arranca. Arreglo: en `jail.local`, bajo `[sshd]`, poner `backend = systemd` y reiniciar con `sudo systemctl restart fail2ban`.
+    - Si uno mismo queda baneado: `sudo fail2ban-client set sshd unbanip <IP>` (desde la consola web del proveedor si no se puede entrar).
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
