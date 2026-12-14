@@ -120,6 +120,11 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     sudo systemctl restart ssh
     ```
     - En Debian/Ubuntu el servicio se llama `ssh`; en Fedora/RHEL, `sshd`.
+    - Confirmar la configuración efectiva:
+      ```bash
+      sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'
+      ```
+      Debe mostrar `permitrootlogin no` y `passwordauthentication no`. Si alguno dice `yes`, otro archivo de `/etc/ssh/sshd_config.d/` o `sshd_config` lo define antes: buscarlo con `sudo grep -ri passwordauthentication /etc/ssh/`.
     - Reiniciar no corta la sesión ya abierta: **mantenerla abierta** hasta comprobar, desde la PC en una terminal nueva:
       - `ssh master@<IP>` → entra con llave.
       - `ssh root@<IP>` → `Permission denied`.
