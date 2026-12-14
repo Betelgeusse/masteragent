@@ -188,6 +188,11 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     ```
     - Lee los logs (intentos fallidos de SSH, etc.) y banea temporalmente las IPs que fallan demasiado, añadiendo reglas al firewall. Con SSH solo por llave no pueden adivinar nada, pero corta el ruido de bots y protege otros servicios que se agreguen.
     - En Debian/Ubuntu viene con la *jail* `sshd` activada por defecto.
+    - Asegurar que arranque ahora y en cada reinicio:
+      ```bash
+      sudo systemctl enable --now fail2ban
+      ```
+      `enable` = arrancar al iniciar el sistema; `--now` = además arrancarlo ya. Suele venir habilitado tras instalar, pero el comando no hace daño si ya lo está.
     - Verificar:
       ```bash
       sudo systemctl status fail2ban        # active (running)
