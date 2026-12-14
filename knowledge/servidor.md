@@ -222,6 +222,20 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - Snapshot ≠ backup automático: el snapshot es manual y puntual; los backups automáticos (si el proveedor los ofrece) se cobran aparte, a menudo como % del precio del servidor.
     - Para un snapshot más consistente, apagar el servidor antes (`sudo poweroff`), sobre todo si hay bases de datos escribiendo.
 
+19. **Apuntar un subdominio al servidor (DNS)**
+    - En el panel del proveedor del dominio → Administrar → DNS: agregar un registro **A** con Nombre = solo el subdominio (`life`, no `life.dominio`) y Contenido = IP del servidor. TTL por defecto.
+    - No tocar NS, SOA, MX ni TXT. Un subdominio por proyecto deja el dominio principal libre.
+    - **Sin AAAA** para el subdominio salvo que la IPv6 sea del servidor (`ip -6 addr show scope global`): Let's Encrypt prueba IPv6 primero y, si apunta a otro lado, el certificado falla.
+    - Comprobar desde la PC: `dig +short life.dominio` → IP del servidor (minutos, a veces hasta una hora).
+
+20. **Instalar nginx (frente web de todos los proyectos)**
+    ```bash
+    sudo apt install nginx -y
+    sudo systemctl status nginx      # active (running)
+    ```
+    - Queda habilitado al arrancar. Comprobar en el navegador `http://<subdominio>`: página "Welcome to nginx!" (80 ya abierto en ufw, paso 14).
+    - Configuración por sitio: `/etc/nginx/sites-available/<sitio>` + enlace en `sites-enabled/`. Antes de recargar, siempre `sudo nginx -t`; aplicar con `sudo systemctl reload nginx` (no corta conexiones).
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
