@@ -73,6 +73,6 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    ```bash
    nano ~/.ssh/authorized_keys
    ```
-   - Pegar la línea **completa** de la `.pub` (`ssh-ed25519 AAAA... etiqueta`), en una sola línea. En la terminal se pega con `Ctrl+Shift+V` o clic derecho.
+   - Pegar lo que devolvió el `cat` del paso 6 en la PC: la línea **completa** de la `.pub` (`ssh-ed25519 AAAA... etiqueta`), en una sola línea. En la terminal se pega con `Ctrl+Shift+V` o clic derecho.
    - Guardar: `Ctrl+O`, Enter. Salir: `Ctrl+X`.
    - Una llave por línea; para autorizar otra PC, se agrega otra línea.
