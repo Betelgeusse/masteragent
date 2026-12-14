@@ -114,6 +114,8 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       - Si también se olvidó la contraseña: modo rescate o reinicio de contraseña desde el panel del proveedor.
       - Prevenir: autorizar una segunda llave desde otro equipo, respaldar la privada (gestor de contraseñas o USB cifrado, con passphrase) y guardar la contraseña de `master`.
       - **Gestor de contraseñas:** buen lugar para respaldar la privada (cifrado, sincronizado). 1Password, Bitwarden y KeePassXC pueden además actuar como *agente SSH*: la llave no queda como archivo en disco y cada uso se autoriza desde el gestor. Requisitos: contraseña maestra fuerte + 2FA, y passphrase en la llave.
+        - Ver la privada: `cat ~/.ssh/id_ed25519` (sin `.pub`). Guardar **completa**, de `-----BEGIN OPENSSH PRIVATE KEY-----` a `-----END OPENSSH PRIVATE KEY-----` inclusive. Mejor importar el archivo (Bitwarden/1Password tienen tipo "SSH key") que pasar por el portapapeles; si se copió, limpiar el portapapeles después.
+        - ¿Tiene passphrase? `ssh-keygen -y -f ~/.ssh/id_ed25519` la pide si la tiene. Ponerle una sin cambiar la llave: `ssh-keygen -p -f ~/.ssh/id_ed25519` (y guardar la passphrase en el gestor).
       - Preferir **una llave por dispositivo** (una línea cada una en `authorized_keys`) en vez de copiar la misma privada a varios equipos: si se pierde uno, se borra su línea y los demás siguen funcionando.
 
 11. **Aplicar los cambios de SSH**
