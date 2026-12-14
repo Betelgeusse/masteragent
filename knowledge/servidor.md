@@ -113,6 +113,8 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       - La **consola web del proveedor** (VNC/Console/Recovery en el panel) es como un teclado conectado al servidor; no pasa por SSH, así que **la contraseña de `master` sí funciona ahí**. Desde ella se agrega una llave nueva a `authorized_keys`. Por eso esa contraseña se guarda aunque ya no se use para SSH.
       - Si también se olvidó la contraseña: modo rescate o reinicio de contraseña desde el panel del proveedor.
       - Prevenir: autorizar una segunda llave desde otro equipo, respaldar la privada (gestor de contraseñas o USB cifrado, con passphrase) y guardar la contraseña de `master`.
+      - **Gestor de contraseñas:** buen lugar para respaldar la privada (cifrado, sincronizado). 1Password, Bitwarden y KeePassXC pueden además actuar como *agente SSH*: la llave no queda como archivo en disco y cada uso se autoriza desde el gestor. Requisitos: contraseña maestra fuerte + 2FA, y passphrase en la llave.
+      - Preferir **una llave por dispositivo** (una línea cada una en `authorized_keys`) en vez de copiar la misma privada a varios equipos: si se pierde uno, se borra su línea y los demás siguen funcionando.
 
 11. **Aplicar los cambios de SSH**
     ```bash
