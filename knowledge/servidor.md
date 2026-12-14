@@ -296,6 +296,19 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
 - Para que **una app envíe** correos (códigos, avisos) no hace falta buzón: un servicio transaccional (Brevo, Resend, etc.) verifica el dominio con registros TXT (SPF, DKIM) y da credenciales SMTP. Mejor entrega que un buzón común.
 - Para **recibir** (buzón humano) se contrata correo (el del proveedor del dominio, Zoho, Google, etc.) y se cambia el MX a lo que indique.
 
+## Ver qué pasa (logs) con Docker Compose
+El equivalente de `pm2 logs <id> --lines 300`, en la carpeta del compose (p. ej. `/srv/<proyecto>/api`):
+```bash
+docker compose logs -f --tail 300 api      # en vivo; Ctrl+C sale (no detiene nada)
+docker compose logs --since 1h api         # última hora
+docker compose ps                          # estado y salud de cada servicio (≈ pm2 list)
+docker compose restart api                 # reiniciar (≈ pm2 restart)
+docker stats                               # CPU y memoria en vivo (≈ pm2 monit)
+```
+- Desde cualquier carpeta: `docker logs -f --tail 300 <contenedor>` (nombre en `docker ps`).
+- nginx: `sudo tail -f /var/log/nginx/access.log /var/log/nginx/error.log`.
+- Con rotación (`max-size`/`max-file` en el compose) solo se guardan los últimos archivos: lo viejo se pierde.
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
