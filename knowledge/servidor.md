@@ -24,4 +24,5 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
    usermod -aG sudo master
    ```
    - `-aG` = *append* al grupo: la `-a` es crítica. Sin ella (`-G` solo), se reemplazan todos los grupos del usuario por `sudo`.
-   - El cambio aplica en la siguiente sesión: salir y volver a entrar como `master`. Verificar con `groups` (debe aparecer `sudo`) o `sudo whoami` (debe responder `root`).
+   - **Verificar:** `id master` debe mostrar `(sudo)` en la lista de grupos, p. ej. `groups=1000(master),27(sudo)`. Funciona de inmediato, desde root.
+   - Para que `master` *use* sudo, el cambio aplica en su siguiente sesión: salir y volver a entrar. Ahí `sudo whoami` debe responder `root`.
