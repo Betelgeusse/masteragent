@@ -203,6 +203,19 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
     - **Debian 12+ sin rsyslog:** no existe `/var/log/auth.log` y fail2ban no arranca. Arreglo: en `jail.local`, bajo `[sshd]`, poner `backend = systemd` y reiniciar con `sudo systemctl restart fail2ban`.
     - Si uno mismo queda baneado: `sudo fail2ban-client set sshd unbanip <IP>` (desde la consola web del proveedor si no se puede entrar).
 
+17. **Reiniciar y comprobar que todo sobrevive**
+    ```bash
+    sudo reboot
+    ```
+    - Aplica actualizaciones de kernel pendientes (del paso 1) y prueba que la configuración persiste. Si existe `/var/run/reboot-required`, el sistema pide reinicio.
+    - La sesión SSH se corta; esperar 30–60 s y reconectar desde la PC con `ssh master@<IP>`. Si tarda más de un par de minutos, revisar la consola web del proveedor.
+    - Tras reconectar, verificar:
+      ```bash
+      sudo ufw status                     # Status: active, mismas reglas
+      sudo systemctl status fail2ban      # active (running)
+      sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'   # ambos no
+      ```
+
 ## Problemas comunes
 
 - **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
