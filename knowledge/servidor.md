@@ -134,3 +134,15 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       - `ssh master@<IP>` → entra con llave.
       - `ssh root@<IP>` → `Permission denied`.
     - Si algo falla, corregir desde la sesión abierta (o la consola web del proveedor) y reiniciar de nuevo.
+
+## Problemas comunes
+
+- **La terminal SSH se congela tras un rato sin usarla.** No es el servidor: un router/NAT/firewall intermedio descarta la conexión inactiva sin avisar a ningún extremo. Solución en la PC, `~/.ssh/config`:
+  ```
+  Host *
+      ServerAliveInterval 60
+      ServerAliveCountMax 3
+  ```
+  Envía un latido cada 60 s; si fallan 3, cierra limpio en lugar de colgarse.
+  - Salir de una sesión ya congelada: Enter, luego `~.`.
+  - Para trabajos largos, `tmux` en el servidor: sobreviven a la desconexión y se recuperan con `tmux attach`.
