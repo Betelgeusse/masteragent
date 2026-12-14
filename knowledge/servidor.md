@@ -198,6 +198,7 @@ Pasos que el autor siguió para dejar listo un servidor nuevo. Se va ampliando c
       sudo systemctl status fail2ban        # active (running)
       sudo fail2ban-client status sshd      # IPs fallidas y baneadas
       ```
+      Campos de `status sshd`: `Currently failed` (IPs con fallos recientes), `Total failed` (fallos acumulados), `Currently banned` / `Total banned` (bloqueos) y `Banned IP list`. En un VPS público los números suben en horas: son bots. Si responde `Sorry but the jail 'sshd' does not exist`, la jail no está activa (ver nota de Debian abajo).
     - Configuración propia en `/etc/fail2ban/jail.local` (o `jail.d/*.local`), **nunca** en `jail.conf`: las actualizaciones lo sobrescriben.
     - **Debian 12+ sin rsyslog:** no existe `/var/log/auth.log` y fail2ban no arranca. Arreglo: en `jail.local`, bajo `[sshd]`, poner `backend = systemd` y reiniciar con `sudo systemctl restart fail2ban`.
     - Si uno mismo queda baneado: `sudo fail2ban-client set sshd unbanip <IP>` (desde la consola web del proveedor si no se puede entrar).
